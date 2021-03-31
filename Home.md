@@ -1,1 +1,8 @@
-Welcome to the hpc-api wiki!
+Welcome to the HPC.tools API Wiki.
+
+The documents you find here are supplemental to the Swagger API Documentation that's published at <https://api.hpc.tools/docs/v2/>.
+
+We're writing documents on an as-needed basis as we find gaps in our documentation or commonalities between requests for guidance on how to use our API.
+
+If you would like to reach out for support, or suggest additional guides or themes that could be added to this Wiki, please feel free to email <api-support@hpc.tools>. Please note though that priority will be given to OCHA Field Collegues as far as response time is concerned, but we will try to respond in a swift manner to all emails.
+
