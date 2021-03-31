@@ -1,5 +1,7 @@
 Welcome to the HPC.tools API Wiki.
 
+Here you will find documentation and guides to help you use the API located at <https://api.hpc.tools/>
+
 The documents you find here are supplemental to the Swagger API Documentation that's published at <https://api.hpc.tools/docs/v2/>.
 
 We're writing documents on an as-needed basis as we find gaps in our documentation or commonalities between requests for guidance on how to use our API.
