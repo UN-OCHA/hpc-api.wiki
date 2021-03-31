@@ -1,5 +1,3 @@
-----------
-
 ## Upcoming Changes to the API
 
 We have recently announced a number of upcoming changes to the HPC API,
