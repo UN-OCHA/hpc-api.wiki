@@ -174,8 +174,144 @@ In Need: 8700000
 Target: 6400000
 ```
 
+## Getting Cluster / Sector Caseload Data
+
+For getting cluster or sector caseloads,
+we use the same request as for plan caseloads,
+and inspect a different part of the response.
+
+The exact terminology used (i.e. Sector vs Cluster) differs from plan-to-plan,
+so to remain general, the API refers to these as "Governing Entities".
+
+Extracting caseload associated with governing entities is similar to caseloads
+attached directly to the plan, but grouped together by each "governing entity".
+
+The part of the response we care about looks something like this:
 
 
+```js
+{
+  "data": {
+    "id": 1032,
+    "governingEntities": [
+      {
+        "id": 5990,
+        "governingEntityVersion": {
+          "name": "Camp Coordination and Camp Management",
+          // ...
+        },
+        "attachments": [
+          {
+            "id": 21962,
+            "type": "caseLoad", // may also be other types like "cost"
+            "attachmentVersion": { // This contains the core data for the caseload attachment
+              "hasDisaggregatedData": true,
+              "value": {
+                "description": "2021 Plan Caseload",
+                "metrics": {
+                  "values": {
+                    "totals": [
+                      {
+                        "name": {
+                          "en": "In Need"
+                        },
+                        "type": "inNeed",
+                        "value": 1921903
+                      },
+                      {
+                        "name": {
+                          "en": "Targeted"
+                        },
+                        "type": "target",
+                        "value": 1438157
+                      },
+                      // ...
+                    ]
+                  },
+                  // ...
+                },
+                // ...
+              },
+              // ...
+            },
+            // ...
+          },
+          // ...
+        ],
+        // ...
+      }
+      // ...
+    ],
+  }
+}
+```
+
+Like at the plan level,
+multiple caseloads can be added to each governing entity,
+so you will likely need to check that the exact caseload you are interested in
+is used when multiple caseloads are returned.
+
+The example JavaScript code below extracts and print's out the key caseload
+figures for each cluster, and can be run directly in PostMan:
+
+```js
+const response = pm.response.json();
+
+for (const ge of response.data.governingEntities) {
+
+    const geName = ge.governingEntityVersion.name;
+
+    for (const attachment of ge.attachments) {
+        if (attachment.type === "caseLoad") {
+            const d = attachment.attachmentVersion;
+            const description = d.value.description;
+            const totals = d.value.metrics.values.totals;
+            const inNeed = totals.find(t => t.type === 'inNeed');
+            const target = totals.find(t => t.type === 'target');
+
+            console.log(`Caseload for ${geName}: ${description}`);
+            console.log(`  In Need: ${inNeed?.value}`);
+            console.log(`  Target: ${target?.value}`);
+        }
+    }
+}
+```
+
+Which prints out the following:
+
+```
+Caseload for Camp Coordination and Camp Management: overall
+  In Need: 1921903
+  Target: 1438157
+Caseload for Early Recovery and Livelihoods: Overall
+  In Need: 2134573
+  Target: 260232
+Caseload for Education: overall
+  In Need: 1262980
+  Target: 1026541
+Caseload for Emergency Shelter and NFI: overall
+  In Need: 2272708
+  Target: 1402448
+Caseload for Food Security: undefined
+  In Need: 5138357
+  Target: 4270888
+Caseload for Health: overall
+  In Need: 5813335
+  Target: 5262494
+Caseload for Nutrition: overall
+  In Need: 1531865
+  Target: 1292540
+Caseload for Protection: 
+  In Need: 4076551
+  Target: 2471984
+Caseload for Water and Sanitation: Overall
+  In Need: 2881346
+  Target: 2523340
+```
+
+## Getting Objective / Activity Caseload or Indicator Data
+
+*TODO*
 
 
 
