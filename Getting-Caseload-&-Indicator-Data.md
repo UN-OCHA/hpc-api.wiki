@@ -43,7 +43,11 @@ We'll mostly be using a single API endpoint to get the data that we need:
 This API endpoint does not require any authorization for getting the published
 plan information.
 
-It requires the ID of the plan we want to get the data for. In addition,
+It requires the ID of the plan we want to get the data for.
+For details of how to list plans and their IDs,
+take a look at the guide [Getting All Plans for a Given Year](Getting-All-Plans-for-a-Given-Year),
+
+In addition,
 we can provide the following query parameters, depending on the data we wish
 to get:
 
