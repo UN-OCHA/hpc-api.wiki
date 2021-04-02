@@ -6,9 +6,12 @@ Caseloads & Indicators are used throughout plan frameworks in HPC.tools.
   * People in need
   * People targeted by plan
   * etc...
-* **Indicators** are more general, and can be used to track many other things. For examples of the sort of things that are tracked, visit the [Indicator Registry](https://ir.hpc.tools/).
+* **Indicators** are more general, and can be used to track many other things.
+  For examples of the sort of things that are tracked,
+  visit the [Indicator Registry](https://ir.hpc.tools/).
 
-They can both be disaggregated in various ways (e.g. by location & demographic), and attached to various points of a plan logframe, namely:
+They can both be disaggregated in various ways (e.g. by location & demographic),
+and attached to various points of a plan logframe, namely:
 
 * To the plan itself (as overall metrics)
 * To a specific Sector/Cluster of a plan (e.g. WASH, Health, Nutrition etc...)
@@ -16,10 +19,10 @@ They can both be disaggregated in various ways (e.g. by location & demographic),
 
 ## Caveats
 
-The API providing access to this data was primarily designed for use in the
-data-entry application RPM, rather than for consumption by external API users.
-As a result, the process to get this data is somewhat more complex than may be
-expected.
+The API endpoints presented here are currently the `v2` endpoints,
+which are optimized for data-entry applications like RPM,
+rather than for consumption by external API users.
+As a result, they do not currently provide this data in an efficient manner.
 
 This is something that we're in the process of addressing in the design and
 development of the next version of the HPC API, which you can read more about
@@ -30,6 +33,150 @@ new API.
 
 If you would like to be notified once this is possible, please see the section
 [Keeping Up-To-Date](#keeping-up-to-date) below.
+
+## Our Main API Endpoint
+
+We'll mostly be using a single API endpoint to get the data that we need:
+
+`https://api.hpc.tools/v2/public/plan/:planId`
+
+This API endpoint does not require any authorization for getting the published
+plan information.
+
+It requires the ID of the plan we want to get the data for. In addition,
+we can provide the following query parameters, depending on the data we wish
+to get:
+
+| Query Parameter   | Default Value | Details |
+| ----------------- | ------------- | ------- |
+| `content`         | `basic`       | Set to `basic` or `entities`. When `entities` is included, data relating to clusters/sectors as well as objectives/activities and plan-level attachments will also be included. |
+| `disaggregation`  | `true`        | Whether or not disaggregated data should be included. When included, this greatly increases the size of the response. |
+
+## Getting Plan-Level Caseload Data (Excluding Disaggregated)
+
+When getting the cluster information related directly to the plan,
+we need to set the `content` query parameter to `entities` to get all necessary
+data.
+However as we're not interested in the disaggregations at this point,
+we should indicate to the API to exclude them.
+
+Taking the Nigeria 2020 plan as an example,
+The full GET request would be for the URL:
+
+```
+https://api.hpc.tools/v2/public/plan/1032?content=entities&disaggregation=false
+```
+
+The response looks something like this:
+
+```js
+{
+  "data": {
+    "id": 1032,
+    "attachments": [
+      {
+        "id": 20686,
+        "type": "caseLoad", // may also be other types like "cost"
+        "attachmentVersion": { // This contains the core data for the caseload attachment
+          "hasDisaggregatedData": true,
+          "value": {
+            "description": "2021 Plan Caseload",
+            "metrics": {
+              "values": {
+                "totals": [
+                  {
+                    "name": {
+                      "en": "Population"
+                    },
+                    "type": "totalPopulation",
+                    "value": 13100000
+                  },
+                  {
+                    "name": {
+                      "en": "Affected"
+                    },
+                    "type": "affected",
+                    "value": null
+                  },
+                  {
+                    "name": {
+                      "en": "In Need"
+                    },
+                    "type": "inNeed",
+                    "value": 8700000
+                  },
+                  {
+                    "name": {
+                      "en": "Targeted"
+                    },
+                    "type": "target",
+                    "value": 6400000
+                  },
+                  // ...
+                ]
+              },
+              // ...
+            },
+            // ...
+          },
+          // ...
+        },
+        // ...
+      },
+      // ...
+    ]
+  }
+}
+```
+
+There may be many types of attachments associated with a plan,
+so you need to filter only the caseload attachments.
+
+There may be more than one caseload associated with a plan
+(for example in 2020, most plans had a COVID and non-COVID caseload).
+So depending on your needs, you may want to filter further
+(e.g. on the description or ID of the caseload),
+to get the figures you're interested in.
+
+The example JavaScript code below extracts and print's out the key caseload
+figures, and can be run directly in PostMan:
+
+```js
+const response = pm.response.json();
+
+for (const attachment of response.data.attachments) {
+    if (attachment.type === "caseLoad") {
+        const d = attachment.attachmentVersion;
+        const description = d.value.description;
+        const totals = d.value.metrics.values.totals;
+        const pop = totals.find(t => t.type === 'totalPopulation');
+        const affected = totals.find(t => t.type === 'affected');
+        const inNeed = totals.find(t => t.type === 'inNeed');
+        const target = totals.find(t => t.type === 'target');
+
+        console.log(`Caseload: ${description}`);
+        console.log(`Total Population: ${pop?.value}`);
+        console.log(`Affected: ${affected?.value}`);
+        console.log(`In Need: ${inNeed?.value}`);
+        console.log(`Target: ${target?.value}`);
+    }
+}
+
+```
+
+This outputs:
+
+```
+Caseload: 2021 Plan Caseload
+Total Population: 13100000
+Affected: null
+In Need: 8700000
+Target: 6400000
+```
+
+
+
+
 
 
 
