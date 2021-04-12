@@ -190,6 +190,23 @@ This will return all measurements,
 regardless of which attachment it's associated with,
 or which entity its attachment is associated with.
 
+### Requesting all measurement data for a set of attachments
+
+Using the IDs of one or more attachments returned by the request above,
+you can get the monitoring data for all monitoring periods
+for a specific set of attachments:
+
+```
+https://api.hpc.tools/v2/measurement?attachmentId=<comma-separated IDs>
+```
+
+E.g, to get all measurements for the attachments `21717` and `22012`,
+use the following request:
+
+```
+https://api.hpc.tools/v2/measurement?attachmentId=21717,22012
+```
+
 
 
 
