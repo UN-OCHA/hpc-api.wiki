@@ -207,6 +207,51 @@ use the following request:
 https://api.hpc.tools/v2/measurement?attachmentId=21717,22012
 ```
 
+### Requesting all measurement data directly attached to a plan
+
+You can request all of the measurements for attachments that are directly
+attached to a plan (and not to a governing entity or plan entity).
+
+```
+https://api.hpc.tools/v2/measurement?objectType=plan&objectId=<plan ID>
+```
+
+e.g:
+
+```
+https://api.hpc.tools/v2/measurement?objectType=plan&objectId=1032
+```
+
+### Requesting all measurement data associated with a specific Sector / Cluster
+
+You can request all of the measurements for attachments that are directly
+attached to a plan's governing entity (i.e. a sector / cluster):
+
+```
+https://api.hpc.tools/v2/measurement?objectType=governingEntity&objectId=<governing entity ID>
+```
+
+e.g:
+
+```
+https://api.hpc.tools/v2/measurement?objectType=governingEntity&objectId=5992
+```
+
+### Requesting all measurement data associated with a specific Plan Entity
+
+You can request all of the measurements for attachments that are directly
+attached to a plan entity (e.g. a strategic objective or sector activity):
+
+```
+https://api.hpc.tools/v2/measurement?objectType=planEntity&objectId=<plan entity ID>
+```
+
+e.g:
+
+```
+https://api.hpc.tools/v2/measurement?objectType=planEntity&objectId=12282
+```
+
 
 
 
