@@ -120,9 +120,75 @@ to correctly join all the data together.
   If the attachment includes disaggregated data,
   then the measurement may also include data disaggregated in the same way.
 
+## Getting the High-Level Data & Structure for a Plan
 
+The URL to use for getting this data is:
 
+```
+https://api.hpc.tools/v2/plan/:planId?content=measurements&disaggregation=false
+```
 
+It requires the ID of the plan we want to get the data for.
+For details of how to list plans and their IDs,
+take a look at the guide [Getting All Plans for a Given Year](Getting-All-Plans-for-a-Given-Year).
+
+We specifically include the following query parameters:
+
+* `content=measurements`: This indicates to the API that we're interested in
+  getting all of the measurement data across the plan.
+  
+  As a result, the API also includes all of the structure
+  (Governing Entities and Plan Entities) in addition to all of the Attachments
+  associated with the plan,
+  so that measurements can be included hierarchically in the appropriate place.
+* `disaggregation=false`: This tells the API to exclude disaggregated data.
+
+  If we include disaggregated data,
+  the API requests can often take a very long time to request,
+  and either fail or be extremely bloated.
+  Instead, if you are interested in getting disaggregated data,
+  we recommend getting it in chunks that we explain later.
+
+So for example, to get all of the plan structure for the Nigeria 2021 HRP,
+you can use the URL:
+
+```
+https://api.hpc.tools/v2/plan/1032?content=measurements&disaggregation=false
+```
+
+TODO: explain the result
+
+## Getting chunks of measurement data (including disaggregated data)
+
+As explained previously,
+it is often too much to request all disaggregated data for all measurements
+across all monitoring periods of a plan at once.
+
+As an alternative,
+there are various different ways of requesting for subsets of the measurement
+data that will result in significantly reduced response sizes.
+
+### Format of measurement data
+
+In all the strategies listed below,
+the format of the response is the same,
+and is just filtered in different ways.
+
+TODO: This document will be updated with an explanation of the format.
+
+### Requesting all measurement data for a single monitoring period
+
+Using the ID of one of the monitoring periods returned by the 
+request above (each of which is associated with a single plan),
+you can request all measurements within that period:
+
+```
+https://api.hpc.tools/v2/measurement?planReportingPeriodId=<monitoring period id>
+```
+
+This will return all measurements,
+regardless of which attachment it's associated with,
+or which entity its attachment is associated with.
 
 
 
