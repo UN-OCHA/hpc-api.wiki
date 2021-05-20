@@ -14,3 +14,7 @@ If you would like to reach out for support, or suggest additional guides or them
 * [Getting Caseload & Indicator Data](Getting-Caseload-&-Indicator-Data)
 * [Getting internal un-published Plan Data (Caseloads, Indicators & Measurements, etc...)](Getting-Internal-Unpublished-Plan-Data)
 
+## Using the HPC API in PowerBI or Excel
+
+* [PowerQuery Functions](PowerQuery-Functions)
+
