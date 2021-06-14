@@ -116,3 +116,84 @@ in
       Result
   )
 ```
+
+## `GetPaginatedData`
+
+The HPC API makes use of pagination for many of its endpoints (such as
+searching for flows or projects). What this means is that to get a complete set
+of certain parts of our data, you need to make multiple requests to our API to
+get the individual pages of data.
+
+This is quite a common practice in API design to prevent requests becoming too
+large for unbounded data-sets, or prevent requests taking too long to serve.
+
+You can create queries in PowerQuery that dynamically make the appropriate
+number of requests to get a complete data-set by using recursion.
+
+We use this utility function to help us create such queries:
+
+```pqm
+(Get as function, args) => let
+  data = Get(args),
+  nextResults = if data[nextArgs] <> null then @GetPaginatedData(Get, data[nextArgs]) else {}
+in
+  List.Combine({data[items], nextResults})
+```
+
+The first argument (`Get`) needs to be a function that:
+
+* accepts an argument that provides enough data for the function to craft an API
+  request for a single page (e.g. the URL, or page ID)
+* returns a `Record` with the properties:
+  * `items`: a `List` of the items for the requested page
+  * `nextArgs`: either:
+    * `null` (when the current page is the last page, and no more requests are needed)
+    * a value that will be passed into the `Get` function to get the next page 
+
+The second argument (`args`) needs to be a value that represents the first page
+you would like to fetch, and is passed to `Get` for the first request.
+
+**Note: when fetching data like this, you ALMOST ALWAYS want to use `List.Buffer`
+to prevent making an unnecessary number of queries to the server.
+(see examples below)**
+
+## `GetAllFlows`
+
+This function makes use of `GetPaginatedData` to get all of the flows for a
+particular query.
+
+Note the use of `limit=1000` to increase the number of results per page
+(`1000` is the maximum for this endpoint).
+This will reduce the number requests that need to be made overall.
+
+```
+(query as text) => let
+  GetFlowPage = (url as text) => let
+    data = Binary.Buffer(Web.Contents(url)),
+    json = Json.Document(data)
+  in
+    [
+      items = json[data][flows],
+      nextArgs = if Record.HasFields(json[meta], "nextLink") then json[meta][nextLink] else null
+    ]
+in
+  List.Buffer(GetPaginatedData(
+    GetFlowPage,
+    "https://api.hpc.tools/v1/public/fts/flow?limit=1000&" & query
+  ))
+```
+
+**Notes:**
+
+* The `query` argument takes the parameters that you would put after the `?`
+  in the URL. You can add multiple arguments using `&` as normal.
+* You may be surprised that we pass in a URL rather than a page ID for the
+  arguments of this function. The reason we do this is because the API handily
+  provides the URL that we need to use to get the next page of data, so we can
+  use that instead, and simply provide the first URL of the sequence.
+
+So for example, to get all flows for `2019`, you would use it like so:
+
+```pqm
+GetAllFlows("year=2019")
+```
