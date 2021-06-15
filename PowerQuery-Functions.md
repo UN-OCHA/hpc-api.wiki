@@ -17,6 +17,7 @@ This is useful for example to lookup locations that are used in disaggregated ca
     AddAdmin0FinalId = Table.AddColumn(AddAdmin0PCode, "id", each [Admin0][id]),
     AddAdmin0FinalName = Table.AddColumn(AddAdmin0FinalId, "name", each [Admin0][name]),
     AddAdmin0FinalPCode = Table.AddColumn(AddAdmin0FinalName, "pcode", each [Admin0][pcode]),
+    AddAdmin0FinalAdminLevel = Table.AddColumn(AddAdmin0FinalPCode, "AdminLevel", each 0),
 
     // Admin 1
     AddAdmin0Children = Table.AddColumn(AddAdmin0Name, "Admin1", each [Admin0][children]),
@@ -28,6 +29,7 @@ This is useful for example to lookup locations that are used in disaggregated ca
     AddAdmin1FinalId = Table.AddColumn(AddAdmin1PCode, "id", each [Admin1][id]),
     AddAdmin1FinalName = Table.AddColumn(AddAdmin1FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name]),
     AddAdmin1FinalPCode = Table.AddColumn(AddAdmin1FinalName, "pcode", each [Admin1][pcode]),
+    AddAdmin1FinalAdminLevel = Table.AddColumn(AddAdmin1FinalPCode, "AdminLevel", each 1),
 
     // Admin 2
     AddAdmin1Children = Table.AddColumn(AddAdmin1PCode, "Admin2", each [Admin1][children]),
@@ -39,6 +41,7 @@ This is useful for example to lookup locations that are used in disaggregated ca
     AddAdmin2FinalId = Table.AddColumn(AddAdmin2PCode, "id", each [Admin2][id]),
     AddAdmin2FinalName = Table.AddColumn(AddAdmin2FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name]),
     AddAdmin2FinalPCode = Table.AddColumn(AddAdmin2FinalName, "pcode", each [Admin2][pcode]),
+    AddAdmin2FinalAdminLevel = Table.AddColumn(AddAdmin2FinalPCode, "AdminLevel", each 2),
 
     // Admin 3
     AddAdmin2Children = Table.AddColumn(AddAdmin2PCode, "Admin3", each [Admin2][children]),
@@ -50,11 +53,13 @@ This is useful for example to lookup locations that are used in disaggregated ca
     AddAdmin3FinalId = Table.AddColumn(AddAdmin3PCode, "id", each [Admin3][id]),
     AddAdmin3FinalName = Table.AddColumn(AddAdmin3FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name] & " -> " & [Admin3][name]),
     AddAdmin3FinalPCode = Table.AddColumn(AddAdmin3FinalName, "pcode", each [Admin3][pcode]),
+    AddAdmin3FinalAdminLevel = Table.AddColumn(AddAdmin3FinalPCode, "AdminLevel", each 3),
+
     Result = Table.Combine({
-        AddAdmin0FinalPCode,
-        AddAdmin1FinalPCode,
-        AddAdmin2FinalPCode,
-        AddAdmin3FinalPCode
+        AddAdmin0FinalAdminLevel,
+        AddAdmin1FinalAdminLevel,
+        AddAdmin2FinalAdminLevel,
+        AddAdmin3FinalAdminLevel
     })
 in
     Result
