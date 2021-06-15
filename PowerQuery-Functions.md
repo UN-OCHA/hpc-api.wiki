@@ -10,56 +10,42 @@ This is useful for example to lookup locations that are used in disaggregated ca
 (Service as text, locationIDs as list) => let
     Data = List.Transform(locationIDs, (locationId) => Json.Document(Web.Contents(Service & "/v2/public/location/" & Number.ToText(locationId) & "?maxLevel=3&status=all"))[data]),
     Countries = Table.FromList(Data, Splitter.SplitByNothing(), {"Admin0"}),
-    AddAdmin0Id = Table.AddColumn(Countries, "Admin0Id", each [Admin0][id]),
-    AddAdmin0Name = Table.AddColumn(AddAdmin0Id, "Admin0Name", each [Admin0][name]),
-    AddAdmin0PCode = Table.Buffer(Table.AddColumn(AddAdmin0Name, "Admin0Pcode", each [Admin0][pcode])),
 
-    AddAdmin0FinalId = Table.AddColumn(AddAdmin0PCode, "id", each [Admin0][id]),
-    AddAdmin0FinalName = Table.AddColumn(AddAdmin0FinalId, "name", each [Admin0][name]),
-    AddAdmin0FinalPCode = Table.AddColumn(AddAdmin0FinalName, "pcode", each [Admin0][pcode]),
-    AddAdmin0FinalAdminLevel = Table.AddColumn(AddAdmin0FinalPCode, "AdminLevel", each 0),
+    ProcessAdminLevel = (
+        baseTable as table,
+        adminLevel as number,
+        calculateName as function
+    ) => let
+      namespace = "Admin" & Number.ToText(adminLevel),
+      // Add columns that will be used across all descendant admin levels
+      addId = Table.AddColumn(baseTable, namespace & "Id", each Record.Field(_, namespace)[id]),
+      addName = Table.AddColumn(addId, namespace & "Name", each Record.Field(_, namespace)[name]),
+      addPcode = Table.Buffer(Table.AddColumn(addName, namespace & "Pcode", each Record.Field(_, namespace)[pcode])),
+      // Add columns that are specifically for locations that are the current admin level
+      addFinalId = Table.AddColumn(addPcode, "id", each Record.Field(_, namespace)[id]),
+      addFinalName = Table.AddColumn(addFinalId, "name", calculateName),
+      addFinalPCode = Table.AddColumn(addFinalName, "pcode", each Record.Field(_, namespace)[pcode]),
+      addFinalAdminLevel = Table.AddColumn(addFinalPCode, "AdminLevel", each adminLevel),
+      // Used in next base
+      childrenColumn = "Admin" & Number.ToText(adminLevel + 1),
+      addChildren = Table.Buffer(Table.AddColumn(addPcode, childrenColumn, each Record.Field(_, namespace)[children])),
+      expandChildren = Table.SelectRows(Table.ExpandListColumn(addChildren, childrenColumn), each Record.Field(_, childrenColumn) <> null)
+    in
+      [
+          nextBase = expandChildren,
+          final = addFinalAdminLevel
+      ],
 
-    // Admin 1
-    AddAdmin0Children = Table.AddColumn(AddAdmin0Name, "Admin1", each [Admin0][children]),
-    ExpandAdmin1 = Table.SelectRows(Table.ExpandListColumn(AddAdmin0Children, "Admin1"), each [Admin1] <> null),
-    AddAdmin1Id = Table.AddColumn(ExpandAdmin1, "Admin1Id", each [Admin1][id]),
-    AddAdmin1Name = Table.AddColumn(AddAdmin1Id, "Admin1Name", each [Admin1][name]),
-    AddAdmin1PCode = Table.Buffer(Table.AddColumn(AddAdmin1Name, "Admin1Pcode", each [Admin1][pcode])),
-
-    AddAdmin1FinalId = Table.AddColumn(AddAdmin1PCode, "id", each [Admin1][id]),
-    AddAdmin1FinalName = Table.AddColumn(AddAdmin1FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name]),
-    AddAdmin1FinalPCode = Table.AddColumn(AddAdmin1FinalName, "pcode", each [Admin1][pcode]),
-    AddAdmin1FinalAdminLevel = Table.AddColumn(AddAdmin1FinalPCode, "AdminLevel", each 1),
-
-    // Admin 2
-    AddAdmin1Children = Table.AddColumn(AddAdmin1PCode, "Admin2", each [Admin1][children]),
-    ExpandAdmin2 = Table.SelectRows(Table.ExpandListColumn(AddAdmin1Children, "Admin2"), each [Admin2] <> null),
-    AddAdmin2Id = Table.AddColumn(ExpandAdmin2, "Admin2Id", each [Admin2][id]),
-    AddAdmin2Name = Table.AddColumn(AddAdmin2Id, "Admin2Name", each [Admin2][name]),
-    AddAdmin2PCode = Table.Buffer(Table.AddColumn(AddAdmin2Name, "Admin2Pcode", each [Admin2][pcode])),
-
-    AddAdmin2FinalId = Table.AddColumn(AddAdmin2PCode, "id", each [Admin2][id]),
-    AddAdmin2FinalName = Table.AddColumn(AddAdmin2FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name]),
-    AddAdmin2FinalPCode = Table.AddColumn(AddAdmin2FinalName, "pcode", each [Admin2][pcode]),
-    AddAdmin2FinalAdminLevel = Table.AddColumn(AddAdmin2FinalPCode, "AdminLevel", each 2),
-
-    // Admin 3
-    AddAdmin2Children = Table.AddColumn(AddAdmin2PCode, "Admin3", each [Admin2][children]),
-    ExpandAdmin3 = Table.SelectRows(Table.ExpandListColumn(AddAdmin2Children, "Admin3"), each [Admin3] <> null),
-    AddAdmin3Id = Table.AddColumn(ExpandAdmin3, "Admin3Id", each [Admin3][id]),
-    AddAdmin3Name = Table.AddColumn(AddAdmin3Id, "Admin3Name", each [Admin3][name]),
-    AddAdmin3PCode = Table.Buffer(Table.AddColumn(AddAdmin3Name, "Admin3Pcode", each [Admin3][pcode])),
-
-    AddAdmin3FinalId = Table.AddColumn(AddAdmin3PCode, "id", each [Admin3][id]),
-    AddAdmin3FinalName = Table.AddColumn(AddAdmin3FinalId, "name", each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name] & " -> " & [Admin3][name]),
-    AddAdmin3FinalPCode = Table.AddColumn(AddAdmin3FinalName, "pcode", each [Admin3][pcode]),
-    AddAdmin3FinalAdminLevel = Table.AddColumn(AddAdmin3FinalPCode, "AdminLevel", each 3),
+    Admin0 = ProcessAdminLevel(Countries, 0, each [Admin0][name]),
+    Admin1 = ProcessAdminLevel(Admin0[nextBase], 1, each [Admin0][name] & " -> " & [Admin1][name]),
+    Admin2 = ProcessAdminLevel(Admin1[nextBase], 2, each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name]),
+    Admin3 = ProcessAdminLevel(Admin2[nextBase], 3, each [Admin0][name] & " -> " & [Admin1][name] & " -> " & [Admin2][name] & " -> " & [Admin3][name]),
 
     Result = Table.Combine({
-        AddAdmin0FinalAdminLevel,
-        AddAdmin1FinalAdminLevel,
-        AddAdmin2FinalAdminLevel,
-        AddAdmin3FinalAdminLevel
+        Admin0[final],
+        Admin1[final],
+        Admin2[final],
+        Admin3[final]
     })
 in
     Result
