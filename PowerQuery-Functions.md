@@ -114,9 +114,10 @@ in
       AddLocation = Table.AddColumn(AddLocationId, "Location", each Table.SelectRows(locations, (loc) => loc[id] = [LocationId]){0}),
       AddLocationName = Table.AddColumn(AddLocation, "LocationName", each try [Location][name] otherwise "Broken Location: " & [LocationRef][name] ),
       AddLocationPcode = Table.AddColumn(AddLocationName, "LocationPcode", each try [Location][pcode] otherwise "Broken Location: " & [LocationRef][name]),
-      AddMetricType = Table.AddColumn(AddLocationPcode, "MetricType", each [Metric][type]),
+      AddLocationAdminLevel = Table.AddColumn(AddLocationPcode, "LocationAdminLevel", each try [Location][AdminLevel] otherwise "Broken Location: " & [LocationRef][name]),
+      AddMetricType = Table.AddColumn(AddLocationAdminLevel, "MetricType", each [Metric][type]),
       AddMetricName = Table.AddColumn(AddMetricType, "MetricName", each [Metric][name][en]),
-      Result = Table.SelectColumns(AddMetricName, {"Location", "LocationName", "LocationPcode", "Category", "MetricType", "MetricName", "Value"})
+      Result = Table.SelectColumns(AddMetricName, {"Location", "LocationName", "LocationPcode", "LocationAdminLevel", "Category", "MetricType", "MetricName", "Value"})
     in
       Result
   )
