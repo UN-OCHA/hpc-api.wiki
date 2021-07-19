@@ -26,17 +26,95 @@ If you have used any of the HPC.tools graphical applications
 (such as RPM or Projects Module), then you will have already used an HID account
 to log-in to that application.
 
-To authenticate with HID, you need to generate a **Token**
+To authenticate with HID, you need to [generate a **Token**](#generating-long-term-hid-tokens)
 (our applications do this automatically using OAuth),
-and then send that token along with all API requests as a `Bearer` token using
-the `Authorization` HTTP header:
+and then send that token along with all API requests in one of two ways:
 
-```
-GET / HTTP/1.1
-Host: api.hpc.tools
-Content-Type: application/json
-Authorization: Bearer 8ec8c0bea8ec8c0bea8ec8c0bea8ec8c0bea8ec8
-```
+* **As a `Bearer` token:**
+
+  The most common way to send an auth token is as a `Bearer` token using the
+  `Authorization` HTTP header (this is how HPC Applications work).
+
+  For example, if your token was `8ec8c0bea8ec8c0bea8ec8c0bea8ec8c0bea8ec8`,
+  then you would make an API request like this:
+
+  ```
+  GET / HTTP/1.1
+  Host: api.hpc.tools
+  Content-Type: application/json
+  Authorization: Bearer 8ec8c0bea8ec8c0bea8ec8c0bea8ec8c0bea8ec8
+  ```
+
+  However, it may not always be possible to easily modify the raw HTTP headers
+  of your requests, or it may make it hard to share queries and scripts in a
+  safe manner.
+
+  **Note: Do not use this method if you are using PowerQuery, as it requires
+  you to embed your token in your queries, which can be read by anyone you share
+  queries with. Instead we recommend using `Basic` auth, [see more below](#authenticating-in-excel).**
+
+* **Using `Basic` auth:**
+
+  Most API clients have good support for Basic authentication (including
+  PowerQuery).
+
+  Authenticate with the username `hid`, and your token as your password.
+
+  For example, if your token was `8ec8c0bea8ec8c0bea8ec8c0bea8ec8c0bea8ec8`,
+  then you could make an API request by either:
+
+  * Including it in the URL: `https://hid:8ec8c0bea8ec8c0bea8ec8c0bea8ec8c0bea8ec8@api.hpc.tools/...`
+  * Entering your details into the username / password fields of your API client
+
+### Authenticating in Excel
+
+Excel has built-in support for `Basic` authentication when making API requests
+using PowerQuery. After you have
+[generated a token](#generating-long-term-hid-tokens), you will be able to use
+it to authenticate with the API in Excel Workbooks that use PowerQuery.
+
+If you are opening a PowerQuery document that has been shared with you,
+you may be presented with a security warning like so:
+
+![](images/authentication/006-excel-warning.png)
+
+**Make sure that the document is from a trusted source before enabling content**
+
+If you go to refresh the query from the data tab that uses the API,
+or create a new query that connects to the API using `Web.Contents`,
+you will be presented with a dialog that looks like this:
+
+![](images/authentication/006-excel-login.png)
+
+1. Select `Basic` on the left hand side, and you should be able to enter a
+   username and password.
+1. Enter `hid` as the User name
+1. Enter your Token as the Password
+1. Make sure that the "Select which level to apply these settings to" is set to
+  `https://api.hpc.tools/`. (This will mean that you only have to enter your
+  login details once, and this will work across all of your excel workbooks).
+1. Click "Connect"
+
+From this point onwards, all requests with the API will be done using your user
+permissions.
+
+### Clearing / Modifying Excel Authentication
+
+You may want Excel to forget your login settings (for example, if you want to
+log in with a different token, or previously chose "Anonymous" access).
+
+To do this:
+
+* Go to the "Data" tab at the top of the window
+
+* Select "Get Data" and then "Data Source Settings..."
+
+  ![](images/authentication/007-excel-ds.png)
+
+* Select the URLs that you want to modify authentication settings for,
+  then select either "Edit Permissions" or "Clear Permissions" as needed.
+
+  ![](images/authentication/007-excel-ds-dialog.png)
 
 ### Generating Long-Term HID Tokens
 
