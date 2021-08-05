@@ -434,7 +434,14 @@ Then the `dataMatrix` (the 2D array) would look something like this:
 However, in most cases, the exact same metrics are used across all categories,
 so we can simply check that that's the case, and simplify our code.
 
-### Example 1 (Location Metrics)
+### Interpreting disaggregated data in PowerQuery
+
+If you are interested in interpreting disaggregated data using PowerQuery,
+we have created a PowerQuery function that you can use in your own query to
+simplify the process:
+[ProcessDisaggregatedAttachment](PowerQuery-Functions#processdisaggregatedattachment)
+
+### JavaScript Example 1 (Location Metrics)
 
 The example JavaScript code below extracts and print's out the key caseload
 figures for every location, and can be run directly in PostMan:
@@ -515,7 +522,7 @@ Caseload: 2021 Plan Caseload
 etc...
 ```
 
-### Example 2 (Location & Category Metrics)
+### JavaScript Example 2 (Location & Category Metrics)
 
 The example JavaScript code below extracts and print's out the key caseload
 figures for every location and category combination,
