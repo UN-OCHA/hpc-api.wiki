@@ -22,7 +22,270 @@ can help you set this tool up for you.
 
 ## Using the API Directly
 
-TODO
+### Request
+
+API requests should be `GET` requests to the following URL.
+
+```
+https://api.hpc.tools/v2/projectGapAnalysis
+```
+
+With the following query parameters:
+
+| Parameter          | Required / Default Value | Details                       |
+| ------------------ | ------------------------ | ----------------------------- |
+| `planId`           | **Required**             | The numeric ID of the plan you wish to get data for. |
+| `includeDisaggregatedData` | **Optional** (default: `false`) | Set to `true` if disaggregated data should be included |
+| `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields should be included |
+| `includeBudgetBreakdowns`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
+
+For example, requests could look like the following:
+
+* ```
+  GET https://api.hpc.tools/v2/projectGapAnalysis?planId=1039
+  ```
+* ```
+  GET https://api.hpc.tools/v2/projectGapAnalysis?planId=1039&includeDisaggregatedData=true&includeConditionFields=true
+  ```
+
+### Response
+
+Responses will look something like this, the exact shape of the data will depend
+on which parameters you have set to `true` above.
+
+```js
+{
+  "data": {
+    // The list of all organizations relevant to the plan data
+    "organizations: [
+      {
+        "id": 11484,
+        "name": "Human Health Aid-Burundi",
+        "nativeName": null,
+        "abbreviation": "HHA Burundi",
+        "url": "http://humanhealthaid.com/"
+      },
+      // ...
+    ],
+    // The list of all clusters / sectors for the plan
+    "governingEntities": [
+      {
+        "id": 6112,
+        "name": "Abris / Articles Non-Alimentaires",
+        "customRef": "CLSHL"
+      },
+      // ...
+    ],
+    // The list of objectives / activities throughout the plan
+    "planEntities": [
+      // An example strategic objective
+      {
+        "id": 12491,
+        "type": "SO",
+        "customRef": "SO1",
+        "description": "...",
+        "supports": [],
+        "governingEntity": null
+      },
+      // An example specific objective, supporting the above strategic objective
+      {
+        "id": 12493,
+        "type": "SP",
+        "customRef": "SP1",
+        "description": "...",
+        "supports": [
+            12491
+        ],
+        "governingEntity": null
+      },
+      /**
+       * An example cluster objective,
+       * supporting the above specific objective,
+       * and assigned to cluster/sector 6112 above
+       */
+      {
+        "id": 12499,
+        "type": "CO",
+        "customRef": "CLPRO/CO1",
+        "description": "...",
+        "supports": [
+            12493
+        ],
+        "governingEntity": 6112
+      },
+      // ...
+    ],
+    /**
+     * If `includeConditionFields` is `true`,
+     * this property will be present,
+     * and will be a list of the condition fields used for projects of this plan.
+     */
+    "conditionFields": [
+      {
+        "id": 2668,
+        "name": "1 - Veuillez spécifier le type de votre organisation",
+        "fieldType": "select"
+      },
+      // ...
+    ],
+    "projects": [
+      {
+        // Always-Present Project Data
+
+        "id": 175415,
+        "name": "NFI assistance for IDPs",
+        "code": "HBDI21-SHL-175415-1",
+        "status": "accepted",
+        "budgetUSD": 448060,
+        // IDs of organizations (listed above) associated with this project
+        "organizations": [
+            11484
+        ],
+        // IDs of clusters/sectors (listed above) associated with this project
+        "governingEntities": [
+            6112
+        ],
+
+        // Possible Additional Data
+
+        /**
+         * If `includeConditionFields` is `true`,
+         * This property will be present, and be a list of values for each of
+         * the condition fields that this project has values defined for.
+         * 
+         * It does not include entries for condition fields for which the
+         * project left blank.
+         */
+        "conditionFields": [
+          {
+              "id": 2668,
+              "value": "National NGO"
+          },
+          // ...
+        ],
+
+        /**
+         * If `includeBudgetBreakdowns` is `true`,
+         * then this property will be present,
+         * and contain a list of sections of the budget,
+         * split by organization + cluster / sector.
+         * 
+         * `organization` and `governingEntity` will refer to the IDs of items
+         * from their respective lists above.
+         */
+        "budgetBreakdown": [
+          {
+              "organization": 11484,
+              "governingEntity": 6112,
+              "budgetUSD": 448060
+          }
+        ]
+
+      },
+      // ...
+    ],
+    "indicators": [
+      {
+        "id": 23221,
+        "customRef": "CLSHL/CA7/IN1",
+        "description": "Nombre de ménages ayant bénéficié de cash ou de matériaux de construction pour construire un abri semi-permanent",
+        /**
+         * Either the cluster or planEntity (objective / activity) under which
+         * this indicator belongs
+         */
+        "parent": {
+            "type": "planEntity",
+            "id": 13018
+        },
+        /**
+         * The IDs planEntities (objective / activity) that this indicator
+         * directly or indirectly supports (e.g. by belonging to a specific
+         * entity directly, or by belonging to an entity that supports another
+         * entity, etc...)
+         */
+        "supportsEntities": [
+            13018,
+            12532,
+            12493,
+            // ...
+        ],
+        /**
+         * If this indicator belongs to a cluster / sector,
+         * a value will be defined here
+         */
+        "governingEntity": 6112,
+        /**
+         * The overall target for this indicator for the plan,
+         * projects should be targeting against this value,
+         * which is presented to them when registering projects.
+         */
+        "target": 15193,
+        /**
+         * A list of projects that are contributing towards this indicator,
+         * along with the individual project target values.
+         */
+        "projectTargets": [
+            {
+                "id": 176634,
+                "target": 1000
+            },
+            {
+                "id": 176633,
+                "target": 3847
+            },
+            // ...
+        ],
+        /**
+         * The SUM of the project targets for this indicator,
+         * disaggregated by project status.
+         */
+        "projectTargetsByStatus": {
+            "accepted": {
+                "targetSum": 4847,
+                "projectCount": 2
+            }
+        },
+        /**
+         * Only present if `includeDisaggregatedData` is `true`,
+         * (Example and explanation provided below)
+         */
+        "disaggregated": {
+          // ... 
+        },
+        /**
+         * The unit for this indicator,
+         * either `null` or an object with an `id` and `label`.
+         */
+        "unit": {
+            "id": 2,
+            "label": "Households"
+        }
+      },
+      // ...
+    ],
+    "caseloads": [
+      /**
+       * The structure of this data is the same as for "indicators",
+       * except that items do not have a `unit` property.
+       */
+    ]
+  }
+}
+```
+
+#### Disaggregated Data
+
+When the `includeDisaggregatedData` flag is set to `true`,
+indicator and caseload items will include a `disaggregated` property when that
+data is available.
+
+The value of such property looks something like this:
+
+```js
+// TODO
+```
+// TODO 
+
 ## Using the Excel Workbook
 
 We have created an Excel workbook that can be easily configured to automatically
