@@ -268,6 +268,26 @@ on which parameters you have set to `true` above.
        * The structure of this data is the same as for "indicators",
        * except that items do not have a `unit` property.
        */
+    ],
+    /**
+     * When `includeDisaggregatedData` is `true`,
+     * This list contains all locations that are directly referenced from
+     * disaggregated caseload or indicator data
+     */
+    "locations": [
+      {
+        "id": 37,
+        "pcode": "BDI",
+        "name": "Burundi",
+        "adminLevel": 0
+      },
+      {
+        "id": 25811044,
+        "pcode": "BDI017",
+        "name": "Bujumbura Mairie",
+        "adminLevel": 1
+      },
+      // ...
     ]
   }
 }
@@ -282,9 +302,170 @@ data is available.
 The value of such property looks something like this:
 
 ```js
-// TODO
+{
+  /**
+   * Array of location IDs used for this disaggregation,
+   * `null` when the location can't be resolved
+   */
+  "locations": [
+    null,
+    25811045,
+    25811046,
+    // ...
+  ],
+  /**
+   * List of categories used for this disaggregation
+   */
+  "categories": [
+    {
+      "ids": [
+        2241,
+        2260
+      ],
+      "label": "PDI/IDPs - Filles/Girls"
+    },
+    {
+      "ids": [
+        2241,
+        2261
+      ],
+      "label": "PDI/IDPs - Garçons/Boys"
+    },
+    // List of categories that are used 
+  ],
+  /**
+   * A 2D array of targets,
+   * where each row is associated with a location,
+   * and each column is associated with a category,
+   * in the same order as the arrays above.
+   * 
+   * * There should be the same number of rows as locations
+   * * Each row will either be EMPTY, or have the same number of items as the
+   *   `categories` array. (this is to reduce the response size)
+   * * Each "cell" can be 1 of 4 things, details listed below,
+   *   but here is an illustrative example:
+   */
+  data: [
+    /**
+     * This row is for `locations[0]` -> `null`
+     * As it is an empty array, all columns can be considered empty too
+     */
+    [],
+    /**
+     * This row is for `locations[1]` -> `25811045`
+     */
+    [
+      /**
+       * This column is for `categories[0]` -> `PDI/IDPs - Filles/Girls`,
+       * 
+       * As it is empty, there are neither plan nor project targets for it.
+       */
+      [],
+      /**
+       * This column is for `categories[1]` -> `PDI/IDPs - Garçons/Boys`,
+       * 
+       * As it only has 1 item, it has a plan target,
+       * but no projects are contributing to it.
+       */
+      [1234],
+    ],
+    /**
+     * This row is for `locations[2]` -> `25811046`
+     */
+    [
+      /**
+       * This column is for `categories[0]` -> `PDI/IDPs - Filles/Girls`,
+       * 
+       * The first value is the plan target,
+       * the second value is an array of targets for projects that are
+       * contributing to it.
+       */
+      [
+        1234,
+        [
+          {
+            "id": 123456,
+            "target": 432
+          },
+          // ...
+        ]
+      ],
+      /**
+       * This column is for `categories[1]` -> `PDI/IDPs - Garçons/Boys`,
+       * 
+       * As it has null for its first item,
+       * there is no plan target for this location + category,
+       * but there are project targets specified.
+       */
+      [
+        null,
+        [
+          {
+            "id": 123456,
+            "target": 432
+          },
+          // ...
+        ]
+      ],
+    ]
+  ]
+}
 ```
-// TODO 
+
+Each "cell" of the 2D array above will be in one of 4 forms:
+
+* If there is no plan target for a cell,
+  and no projects with a target either,
+  it will be the empty array:
+
+  ```js
+  []
+  ```
+* If there is a plan target for a cell,
+  but no project targets,
+  then it will be an array with 1 item, which will be the plan target:
+
+  ```js
+  [1234]
+  ```
+* If there is both a plan target, and 1 or more projects that contribute to
+  this target for the given cell, then the cell will be an array with 2 items:
+
+  * The first item is the plan target
+  * The second item is an array of project targets, 
+    detailing each project's ID, along with their targets
+
+  ```js
+  [
+    1234,
+    [
+      {
+        "id": 123456,
+        "target": 432
+      },
+      // ...
+    ]
+  ],
+  ```
+* If there is no plan target, and 1 or more projects that contribute to
+  this target for the given cell, then the cell will be an array with 2 items:
+
+  * The first item will be `null`
+  * The second item is an array of project targets, 
+    detailing each project's ID, along with their targets
+
+  ```js
+  [
+    null,
+    [
+      {
+        "id": 123456,
+        "target": 432
+      },
+      // ...
+    ]
+  ],
+  ```
 
 ## Using the Excel Workbook
 
