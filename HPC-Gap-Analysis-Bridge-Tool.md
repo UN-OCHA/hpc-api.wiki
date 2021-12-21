@@ -14,7 +14,7 @@ The bridge tool can be used in a number of different ways:
 
 * [Using the API Directly](#using-the-api-directly)
 * [Using the Excel Workbook](#using-the-excel-workbook)
-* Using our Dashboard Tool
+* Using our Dashboard Tool. [Watch a video illustrating using the Bridge Tool in Nigeria context](https://drive.google.com/file/d/1tS3hsSLVEoNTtmT0tWEXmuYhDeaTf1u8/view)
 
 Usage of the API and Excel Workbook are detailed in this document, but if you
 would like to use the dashboard, please contact <api-support@hpc.tools> and we
