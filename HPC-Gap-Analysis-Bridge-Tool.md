@@ -36,8 +36,7 @@ With the following query parameters:
 | ------------------ | ------------------------ | ----------------------------- |
 | `planId`           | **Required**             | The numeric ID of the plan you wish to get data for. |
 | `includeDisaggregatedData` | **Optional** (default: `false`) | Set to `true` if disaggregated data should be included |
-| `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields should be included. condition fields are custom 
- questions answered for each projects such as Gender mainstreaming, CASH ...etc. |
+| `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields answers should be included |
 | `includeBudgetBreakdowns`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
 
 For example, requests could look like the following:
@@ -524,7 +523,7 @@ The workbook presents the following sheets:
 
 * **3.1 - Projects:**
 
-  All projects that have been submitted against the plan, including project ID, code and name, clusters (and per-cluster budgets), organizations (and per-organization budgets), and all condition field values
+  All projects that have been submitted against the plan, including project ID, code and name, clusters (and per-cluster budgets), organizations (and per-organization budgets), and all condition field values. condition fields are custom questions answered for each projects such as Gender mainstreaming, CASH ..etc.
 
 ### Configuring and Using the Excel Workbook
 
