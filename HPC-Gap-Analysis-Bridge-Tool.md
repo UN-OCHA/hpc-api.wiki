@@ -36,7 +36,8 @@ With the following query parameters:
 | ------------------ | ------------------------ | ----------------------------- |
 | `planId`           | **Required**             | The numeric ID of the plan you wish to get data for. |
 | `includeDisaggregatedData` | **Optional** (default: `false`) | Set to `true` if disaggregated data should be included |
-| `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields should be included |
+| `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields should be included. condition fields are custom 
+ questions answered for each projects such as Gender mainstreaming, CASH ...etc. |
 | `includeBudgetBreakdowns`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
 
 For example, requests could look like the following:
