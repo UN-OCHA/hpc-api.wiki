@@ -1,8 +1,8 @@
-# Getting Internal Un-published Plan Data (Caseloads, Indicators & Measurements, etc...)
+# Getting Internal Un-published Plan Data (planning and monitoring Caseloads and Indicators)
 
-This guide is for retreiving information relating to plans that may or may not yet be published. This will only work for users that have access permissions that allow them to view this data (such as Operation or Cluster leads for a particular plan).
+This guide is for retrieving information relating to plans that may or may not yet be published. This will only work for users that have access permissions that allow them to view this data (such as Operation or Cluster leads for a particular plan).
 
-If you are interested in retreiving published caseload and indicator data, please see the guide [Getting Caseload & Indicator Data](Getting-Caseload-&-Indicator-Data).
+If you are interested in retrieving published caseload and indicator data, please see the guide [Getting Caseload & Indicator Data](Getting-Caseload-&-Indicator-Data).
 
 ## Caveats
 
@@ -111,8 +111,8 @@ to correctly join all the data together.
 
 * ### Measurement
 
-  A measurement is a bit of data that includes measurement metrics for a
-  specific attachment in a specific monitoring period.
+  Collected monitoring data is called measurements. A measurement is a bit of data that includes measurement metrics (Reached, Cumulative Reach, Covered...etc.) , for a
+  specific attachment, such as caseloads or indicators, in a specific monitoring period. 
 
   Each attachment that needs to be monitored will have an associated measurement
   entity for each of the monitoring periods that have been "opened" in a plan.
@@ -251,6 +251,38 @@ e.g:
 ```
 https://api.hpc.tools/v2/measurement?objectType=planEntity&objectId=12282
 ```
+## Using Excel Workbook to extract all Monitoring periods for selected plan
+
+We have created an Excel workbook that can be easily configured to automatically
+download and present monitoring data for your plan in a useful manner.
+
+PowerQuery is used throughout the workbook to download, and re-organize the data
+provided by the API into useful tables / sheets.
+
+### [Download the Excel Workbook](excel/Plan metrics and monitoring.xlsx)
+
+You can download the Excel file here: [Plan metrics and monitoring.xlsx](excel/Plan metrics and monitoring.xlsx)
+
+### What's inside the Excel Workbook
+
+The workbook presents the following sheets:
+
+* **0.2 Monitoring Periods: **
+
+- List all monitoring periods as configured in RPM
+
+* **1 - Monitoring Totals:**
+
+- All caseloads plan and monitoring caseload metrices including PiN, targets, Baselines and others and indicators for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM  
+
+* **2 - Monitoring Disaggregated:**
+
+- All caseloads plan and monitoring caseload metrices including PiN, targets, Baselines and others and indicators for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM disaggregated by category and locations
+
+*[Configuration:](#configuring-and-using-the-excel-workbook)
+
+
+
 
 
 
