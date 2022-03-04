@@ -279,8 +279,9 @@ The workbook presents the following sheets:
 
 - All caseloads plan and monitoring caseload metrices including PiN, targets, Baselines and others and indicators for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM disaggregated by category and locations
 
-*[Configuration:](#configuring-and-using-the-excel-workbook)
+#### [Configuring and Using the Excel Workbook]
 
+Follow same steps used to setup and refresh the Bridge Tool under the section Refresh  [here](https://github.com/UN-OCHA/hpc-api/wiki/HPC-Gap-Analysis-Bridge-Tool#configuring-and-using-the-excel-workbook)
 
 
 
