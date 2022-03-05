@@ -259,7 +259,7 @@ download and present monitoring data for your plan in a useful manner.
 PowerQuery is used throughout the workbook to download, and re-organize the data
 provided by the API into useful tables / sheets.
 
-### [Download the Excel Workbook](excel/Plan metrics and monitoring.xlsx)
+### [Download the Excel Workbook](excel/Humanitarian operation planning and monitoring data.xlsx)
 
 You can download the Excel file here: [Plan metrics and monitoring.xlsx](excel/Plan metrics and monitoring.xlsx)
 
@@ -279,9 +279,9 @@ The workbook presents the following sheets:
 
 - All caseloads plan and monitoring caseload metrices including PiN, targets, Baselines and others and indicators for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM disaggregated by category and locations
 
-#### [Configuring and Using the Excel Workbook]
+#### Configuring and Using the Excel Workbook
 
-Follow same steps used to setup and refresh the Bridge Tool under the section Refresh  [here](https://github.com/UN-OCHA/hpc-api/wiki/HPC-Gap-Analysis-Bridge-Tool#configuring-and-using-the-excel-workbook)
+Follow same steps used to setup and refresh the Bridge Tool under the section Configuring and Using the Excel Workbook[here](https://github.com/UN-OCHA/hpc-api/wiki/HPC-Gap-Analysis-Bridge-Tool#configuring-and-using-the-excel-workbook)
 
 
 
