@@ -478,6 +478,7 @@ provided by the API into useful tables / sheets.
 ### [Download the Excel Workbook and Power BI relationship queries]
 
 You can download the Excel file here: [v2_RPM_PM_Bridge_Tool_Template.xlsx](files/bridge-tool/v2_RPM_PM_Bridge_Tool_Template.xlsx)
+
 You can download the Power BI file here: [v2_RPM_PM_Bridge_Tool_Template.pbix](files/bridge-tool/v2_RPM_PM_Bridge_Tool_Template.pbix)
 
 
