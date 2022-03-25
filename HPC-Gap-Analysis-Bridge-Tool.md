@@ -475,11 +475,13 @@ download and present gap-analysis data for your plan in a useful manner.
 PowerQuery is used throughout the workbook to download, and re-organize the data
 provided by the API into useful tables / sheets.
 
-### [Download the Excel Workbook](files/bridge-tool/Gap_Analysis.xlsx)
+### [Download the Excel Workbook and Power BI relationship queries]
 
-You can download the Excel file here: [Gap_Analysis.xlsx](files/bridge-tool/Gap_Analysis.xlsx)
+You can download the Excel file here: [v2_RPM_PM_Bridge_Tool_Template.xlsx](files/bridge-tool/v2_RPM_PM_Bridge_Tool_Template.xlsx)
+You can download the Power BI file here: [v2_RPM_PM_Bridge_Tool_Template.pbix](files/bridge-tool/v2_RPM_PM_Bridge_Tool_Template.pbix)
 
-### What's inside the Excel Workbook
+
+### What's inside the Excel Workbook (same queries exists in the PBI and proposed relationships between the queries) 
 
 The workbook presents the following sheets:
 
