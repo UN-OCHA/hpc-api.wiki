@@ -487,37 +487,37 @@ The workbook presents the following sheets:
 
 * **1.1 - CaseloadData:**
 
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & overall caseload targets, and projects target (total and by projects status), count of projects (total and by status) from PM against these caseloads.
+  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall caseload targets, and projects target (total and by projects status), count of projects (total and by status) from PM against these caseloads.
 
 * **1.2 - DisaggregatedCaseloadData:**
 
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & overall caseload targets, and projects target (total and by projects status),  count of projects (total and by status) disaggragted by category and locations from PM against these caseloads.
+  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall caseload targets, and projects target (total and by projects status),  count of projects (total and by status) disaggregated by category and locations from PM against these caseloads.
 
 * **1.3 - CaseloadProjectBreakdown:**
 
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & caseload targets, and projects target (including project id, project status, budget, organizations) from PM against these caseloads.
+  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & caseload targets, and projects target (including project id, project status, budget, organizations) from PM against these caseloads.
 
 * **1.4 - DisaggCaseloadProjects:**
 
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, &  caseload targets by project (including project id, project status, budget, organizations) disaggregated by category and locations from PM against these caseloads.
+  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, &  caseload targets by project (including project id, project status, budget, organizations) disaggregated by category and locations from PM against these caseloads.
   
 **Indicator Data:**
 
 * **2.1 - IndicatorData:**
 
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & overall indicator target for all projects (total and by projects status), count of projects (total and by status) from PM against these indicators.
+  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall indicator target for all projects (total and by projects status), count of projects (total and by status) from PM against these indicators.
 
 * **2.2 - DisaggregatedIndicatorData:**
 
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & overall indicators targets for all projects (total and by projects status), count of projects (total and by status) disaggragted by category and locations from PM against these indicators.
+  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall indicators targets for all projects (total and by projects status), count of projects (total and by status) disaggregated by category and locations from PM against these indicators.
 
 * **2.3 - IndicatorProjectBreakdown:**
 
-  All indicators targets  for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & indicators targets and projects target (including project id, project status, budget, organizations) from PM against these indicators.
+  All indicators targets  for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & indicators targets and projects target (including project id, project status, budget, organizations) from PM against these indicators.
 
 * **2.4 - DisaggIndicatorProjects:**
 
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activites from RPM, & disaggregated indicators targets by project (including project id, project status, budget, organizations) by category and locations from PM against these indicators.
+  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & disaggregated indicators targets by project (including project id, project status, budget, organizations) by category and locations from PM against these indicators.
 
 **Project Data:**
 
