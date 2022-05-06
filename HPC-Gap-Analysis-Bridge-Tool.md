@@ -76,6 +76,15 @@ on which parameters you have set to `true` above.
       },
       // ...
     ],
+    // The list of all global sectors for the plan
+     "globalClusters": [
+       {
+         "id": 14,
+         "code": "PRO-HLP",
+         "name": "Protection - Housing, Land and Property",
+         "type": "aor"
+      },
+      // ...
     // The list of objectives / activities throughout the plan
     "planEntities": [
       // An example strategic objective
@@ -168,7 +177,7 @@ on which parameters you have set to `true` above.
          * If `includeBudgetBreakdowns` is `true`,
          * then this property will be present,
          * and contain a list of sections of the budget,
-         * split by organization + cluster / sector.
+         * split by organization + cluster / sector and global cluster i.e. Protection AoRs.
          * 
          * `organization` and `governingEntity` will refer to the IDs of items
          * from their respective lists above.
@@ -177,6 +186,7 @@ on which parameters you have set to `true` above.
           {
               "organization": 11484,
               "governingEntity": 6112,
+              "globalCluster": 11,
               "budgetUSD": 448060
           }
         ]
