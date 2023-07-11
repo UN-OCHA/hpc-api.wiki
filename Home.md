@@ -3,7 +3,7 @@ Welcome to the HPC.tools API Wiki.
 Here you will find documentation and guides to help you use the API located at <https://api.hpc.tools/>.
 
 (This API powers the [OCHA Financial Tracking Service (FTS)](https://fts.unocha.org/),
-[Humanitarian InSight](https://hum-insight.info/), and a number of other OCHA web properties.)
+[Humanitarian Action](https://humanitarianaction.info/), and a number of other OCHA web properties.)
 
 The documents you find here are supplemental to the Swagger API Documentation that's published at <https://api.hpc.tools/docs/v2/>.
 
