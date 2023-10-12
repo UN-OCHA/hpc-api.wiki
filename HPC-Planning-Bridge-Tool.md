@@ -559,7 +559,7 @@ such you need to authenticate using HID.
 
 #### First Load / Refresh:
 
-The first time you load data, you will be asked gow you want to authenticate
+The first time you load data, you will be asked how you want to authenticate
 with the API. Given that this API includes unpublished data, you will need to
 log-in as yourself using HID.
 
