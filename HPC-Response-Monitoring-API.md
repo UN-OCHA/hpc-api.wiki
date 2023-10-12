@@ -11,7 +11,7 @@ The HPC Response Monitoring API is analytical tools designed to leverage HPC dat
   * People in need
   * People targeted by plan
 
-in addition to their measurements such as reached population, cumulative reached populations...etc.
+in addition to their measurements such as reached population, cumulative reached populations...etc. or corresponding terms in French such as Atteint, cumulAttaint...etc.
 
 * **Indicators** are more general, and can be used to track progress. data captured for indicators are the indicators descriptions, metrics such as Indicator target, and their measurements such as Indicator measure.
 
@@ -417,4 +417,50 @@ on which parameters you have set to `true` above.
     },
     "status": "ok"
 }
+```
+#### Disaggregated Data
 
+When the includeCaseloadDisaggregation and/or includeIndicatorDisaggregation flag is set to true, indicator and caseload items will include a disaggregated property when that data is available.
+
+The value of such property looks something like this:
+
+```js
+{
+  /**
+   * For Attachmentsdisaggregation: location IDs used in addition to categories used for this disaggregation and array of dataMatrix of people in Need and targets, 
+   * For disaggregatedMeasurementsArray:  location IDs used in addition to categories used for this disaggregation and array of dataMatrix of measurements such as reach, comulative reach, or Attient, cumulAttent in French ...etc. 
+   */
+
+                "disaggregatedAttachments": [
+                    {
+                        "locationId": 25818257,
+                        "categoryLabel": "total",
+                        "categoryName": "Total",
+                        "dataMatrix": [
+                            {
+                                "metricType": "target",
+                                "value": 59828
+                            }
+                        ]
+                "measurements": [
+                    {
+                        "monitoringPeriodId": 2337,
+                        "reached": null,
+                        "cumulativeReach": null,
+                        "covered": null,
+                        "disaggregatedMeasurements": []
+                    },
+                    {
+                        "monitoringPeriodId": 2338,
+                        "reached": null,
+                        "cumulativeReach": null,
+                        "covered": null,
+                        "disaggregatedMeasurements": []
+                    },
+]
+ ```
+#### Configuration:
+
+The first time you load data, you will be asked how you want to authenticate
+with the API. Given that this API includes unpublished data, you will need to
+log-in as yourself using HID. To do so, generate a HID Token using the instructions here: <https://github.com/UN-OCHA/hpc-api/wiki/Authentication#generating-long-term-hid-tokens>
