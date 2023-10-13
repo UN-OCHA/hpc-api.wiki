@@ -1,6 +1,6 @@
 This page documents a number of PowerQuery functions that perform common data processing tasks for HPC data, and can be used in PowerBI or Excel.
 
-# `Merge two columns in new one based on condition`
+## `Merge two columns in new one based on condition`
 
 the below code combines the two columns indicatorCustomRef and indicatorCustomRef.1 taking the values of the indicatorCustomRef column if not null otherwise take the values from indicatorCustomRef.1.
 
