@@ -8,7 +8,7 @@ the below code combines the two columns indicatorCustomRef and indicatorCustomRe
 Merge_indicatorCustomRef= Table.CombineColumns(Merge_adminLevel, {"indicatorCustomRef", "indicatorCustomRef.1"}, each if _{0} is null then _{1} else _{0}, "indicatorCustomRef"),
 ```
 
-# `Replace multiple values in same column in one step`
+## `Replace multiple values in same column in one step`
 
 the below code replaces the long org type names with shorten names.
 
@@ -26,7 +26,7 @@ else [organizationSubtype], Replacer.ReplaceText,{"organizationSubtype"})
 ```
 
 
-# `Create calculated column based on values stored in pivoted columns that change dynamically`
+## `Create calculated column based on values stored in pivoted columns that change dynamically`
 
 the below code create a new column called result which retrieve the value calculated based on the values stored in the column [calculationMethod] i.e. Sum, Maximum value, ...etc. for the columns which there names are stored in the column openMPs and table table Open_MPs
 ```
