@@ -1,6 +1,6 @@
 This page documents a number of PowerQuery functions that perform common data processing tasks for HPC data, and can be used in PowerBI or Excel.
 
-## `Merge two columns in new one based on condition`
+# `Merge two columns in new one based on condition`
 
 the below code combines the two columns indicatorCustomRef and indicatorCustomRef.1 taking the values of the indicatorCustomRef column if not null otherwise take the values from indicatorCustomRef.1.
 
@@ -8,7 +8,7 @@ the below code combines the two columns indicatorCustomRef and indicatorCustomRe
 Merge_indicatorCustomRef= Table.CombineColumns(Merge_adminLevel, {"indicatorCustomRef", "indicatorCustomRef.1"}, each if _{0} is null then _{1} else _{0}, "indicatorCustomRef"),
 ```
 
-## `Replace multiple values in same column in one step`
+# `Replace multiple values in same column in one step`
 
 the below code replaces the long org type names with shorten names.
 
@@ -26,7 +26,7 @@ else [organizationSubtype], Replacer.ReplaceText,{"organizationSubtype"})
 ```
 
 
-## `Create calculated column based on values stored in pivoted columns that change dynamically`
+# `Create calculated column based on values stored in pivoted columns that change dynamically`
 
 the below code create a new column called result which retrieve the value calculated based on the values stored in the column [calculationMethod] i.e. Sum, Maximum value, ...etc. for the columns which there names are stored in the column openMPs and table table Open_MPs
 ```
@@ -37,21 +37,6 @@ the below code create a new column called result which retrieve the value calcul
         [calculationMethod]??"Manual value"),
         {List.RemoveNulls(Record.FieldValues(Record.SelectFields(_,Open_MPs[openMPs])))})
     otherwise null)
-```
-
-**Notes:**
-
-* The `query` argument takes the parameters that you would put after the `?`
-  in the URL. You can add multiple arguments using `&` as normal.
-* You may be surprised that we pass in a URL rather than a page ID for the
-  arguments of this function. The reason we do this is because the API handily
-  provides the URL that we need to use to get the next page of data, so we can
-  use that instead, and simply provide the first URL of the sequence.
-
-So for example, to get all flows for `2019`, you would use it like so:
-
-```pqm
-GetAllFlows("year=2019")
 ```
 
 ## `GetLocationsById`
