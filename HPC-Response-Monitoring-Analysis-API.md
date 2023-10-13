@@ -21,8 +21,7 @@ in addition to their measurements such as reached population, cumulative reached
 
 ## Getting Started using the Response Monitoring Tool API
 * [Using the API Directly](#using-the-api-directly)
-* [Using the Excel Workbook](#using-the-excel-workbook)
-* Using our Dashboard Tool. 
+
 
 ## Using the API Directly
 
