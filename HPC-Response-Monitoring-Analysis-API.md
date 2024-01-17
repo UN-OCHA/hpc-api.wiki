@@ -40,7 +40,7 @@ With the following query parameters:
 | `planId`           | **Required**             | The numeric ID of the plan you wish to get data for. |
 | `includeCaseloadDisaggregation` | **Optional** (default: `false`) | Set to `true` if caseload disaggregated data should be included |
 | `includeIndicatorDisaggregation`   | **Optional** (default: `false`) | Set to `true` if indicators disaggregated should be included |
-| `disaggregationOnlyTotal`  | **Optional** (default: `true`) | Set to `false` if per-project budget breakdowns should be excluded |
+| `disaggregationOnlyTotal`  | **Optional** (default: `true`) | Set to `false` if caseloads and indicators disaggregation categories such as SAAD, population type should be excluded |
 
 For example, requests could look like the following:
 
