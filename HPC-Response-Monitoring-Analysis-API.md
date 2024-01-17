@@ -45,10 +45,10 @@ With the following query parameters:
 For example, requests could look like the following:
 
 * ```
-  GET https://api.hpc.tools/v2/plan/1174/responseMonitoring
+  GET https://demo.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring
   ```
 * ```
-  GET https://blue.dev.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring?includeCaseloadDisaggregation=true&includeIndicatorDisaggregation=true&includeTotal=true
+  GET https://demo.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring?includeCaseloadDisaggregation=true&includeIndicatorDisaggregation=true&includeTotal=true
   ```
 ### Response
 
