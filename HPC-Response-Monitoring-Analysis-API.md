@@ -48,7 +48,7 @@ For example, requests could look like the following:
   GET https://demo.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring
   ```
 * ```
-  GET https://demo.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring?includeCaseloadDisaggregation=true&includeIndicatorDisaggregation=true&includeTotal=true
+  GET https://demo.api-hpc-tools.ahconu.org/v2/plan/1174/responseMonitoring?includeCaseloadDisaggregation=true&includeIndicatorDisaggregation=true&disaggregationOnlyTotal=false
   ```
 ### Response
 
