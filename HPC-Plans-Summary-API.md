@@ -326,6 +326,76 @@ The value of such property looks something like this:
                         ],
                         "planCluster": 6766
                     }],
+               "monitoringPeriods": [
+                    {
+                        "id": 2704,
+                        "periodNumber": 1,
+                        "periodName": "Q1",
+                        "startDate": "01/01/2023",
+                        "endDate": "31/03/2023"
+                    },
+                    {
+                        "id": 2705,
+                        "periodNumber": 2,
+                        "periodName": "Q2",
+                        "startDate": "01/04/2023",
+                        "endDate": "30/06/2023"
+                    },
+                    {
+                        "id": 2706,
+                        "periodNumber": 3,
+                        "periodName": "Q3",
+                        "startDate": "01/07/2023",
+                        "endDate": "30/09/2023"
+                    },
+                    {
+                        "id": 2707,
+                        "periodNumber": 4,
+                        "periodName": "Q4",
+                        "startDate": "01/10/2023",
+                        "endDate": "31/12/2023"
+                    }
+                ],
+		"caseloads": [
+                    {
+                        "caseloadId": 36340,
+                        "caseloadCustomRef": "BP1",
+                        "caseloadType": "plan",
+                        "caseloadDescription": "Final HRP caseload",
+                        "entityId": null,
+                        "totalPopulation": 109568891,
+                        "affected": null,
+                        "inNeed": 26429388,
+                        "target": 10026830,
+                        "expectedReach": 7150000,
+                        "measurements": [
+                            {
+                                "monitoringPeriodId": 2706,
+                                "atteints": null,
+                                "cumulAtteints": 5457744,
+                                "couverts": null
+                            },
+                            {
+                                "monitoringPeriodId": 2707,
+                                "atteints": null,
+                                "cumulAtteints": 6913268,
+                                "couverts": null
+                            },
+                            {
+                                "monitoringPeriodId": 2705,
+                                "atteints": "",
+                                "cumulAtteints": 4270413,
+                                "couverts": null
+                            },
+                            {
+                                "monitoringPeriodId": 2704,
+                                "atteints": null,
+                                "cumulAtteints": 2518769,
+                                "couverts": null
+                            }
+                        ]
+                    }
+                ],
 		"indicators": [
                     {
                         "indicatorId": 42106,
