@@ -32,8 +32,8 @@ In addition to their measurements such as reached population, cumulative reached
 * **indicators** are more general, and can be used to track progress. Data captured for indicators are the indicators descriptions, metrics such as Indicator target, and their measurements such as Indicator measure.
 
 * **financialData**: Includes all financial requirements and funding details related to plan, such as:
-  * Requirements: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by organization. The breakdown by organization can be empty if the plan has no projects.
-  * Funding: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
+  * **Requirements**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by organization. The breakdown by organization can be empty if the plan has no projects.
+  * **Funding**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
 
 ## Getting Started using the Response Monitoring Tool API
 * [Using the API Directly](#using-the-api-directly)
