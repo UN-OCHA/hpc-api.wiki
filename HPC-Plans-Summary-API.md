@@ -122,7 +122,7 @@ on which parameters you have set to `true` above.
                         "globalClusterType": "global"
                     },
                     {
-                        "planClusters": [
+                "planClusters": [
                             6765
                         ],
                         "globalClusterId": 4,
@@ -134,14 +134,42 @@ on which parameters you have set to `true` above.
                 ],
                 "planEntities": [
                     {
-                        "id": 19800,
+                        "id": 21127,
                         "type": "CA",
-                        "entityRef": "CLWSH/CA44",
-                        "entityDescription": "Provision of chlorine tablets for cisterns",
+                        "entityRef": "CLHEA/CA2",
+                        "entityDescription": "Enhancing community engagement and adherence to vaccination in affected areas",
                         "supports": [
-                            19514
+                            21121
                         ],
-                        "planCluster": 6766
+                        "planCluster": 6821
+                    },
+                    {
+                        "id": 20977,
+                        "type": "CO",
+                        "entityRef": "CLEDU/CO2",
+                        "entityDescription": "Provision of alternative education platforms",
+                        "supports": [
+                            20304
+                        ],
+                        "planCluster": 6819
+                    },
+                    {
+                        "id": 20299,
+                        "type": "SO",
+                        "entityRef": "SO1",
+                        "entityDescription": "Reduce the mortality and morbidity of 1.3 million people affected by crisis",
+                        "supports": [],
+                        "planCluster": null
+                    },
+                    {
+                        "id": 20302,
+                        "type": "SP",
+                        "entityRef": "SP1.1",
+                        "entityDescription": "1.3 million vulnerable people affected by crisis benefit from inclusive, lifesaving and timely food, nutrition, WASH, shelter, NFI, and health services by the end of 2023",
+                        "supports": [
+                            20299
+                        ],
+                        "planCluster": null
                     }
 
                 ],
@@ -317,15 +345,45 @@ The value of such property looks something like this:
                 ],
                 "planEntities": [
                     {
-                        "id": 19800,
+                        "id": 21127,
                         "type": "CA",
-                        "entityRef": "CLWSH/CA44",
-                        "entityDescription": "Provision of chlorine tablets for cisterns",
+                        "entityRef": "CLHEA/CA2",
+                        "entityDescription": "Enhancing community engagement and adherence to vaccination in affected areas",
                         "supports": [
-                            19514
+                            21121
                         ],
-                        "planCluster": 6766
-                    }],
+                        "planCluster": 6821
+                    },
+                    {
+                        "id": 20977,
+                        "type": "CO",
+                        "entityRef": "CLEDU/CO2",
+                        "entityDescription": "Provision of alternative education platforms",
+                        "supports": [
+                            20304
+                        ],
+                        "planCluster": 6819
+                    },
+                    {
+                        "id": 20299,
+                        "type": "SO",
+                        "entityRef": "SO1",
+                        "entityDescription": "Reduce the mortality and morbidity of 1.3 million people affected by crisis",
+                        "supports": [],
+                        "planCluster": null
+                    },
+                    {
+                        "id": 20302,
+                        "type": "SP",
+                        "entityRef": "SP1.1",
+                        "entityDescription": "1.3 million vulnerable people affected by crisis benefit from inclusive, lifesaving and timely food, nutrition, WASH, shelter, NFI, and health services by the end of 2023",
+                        "supports": [
+                            20299
+                        ],
+                        "planCluster": null
+                    }
+
+                ],
                "monitoringPeriods": [
                     {
                         "id": 2704,
