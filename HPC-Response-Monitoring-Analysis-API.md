@@ -56,7 +56,7 @@ Responses will look something like this, the exact shape of the data will depend
 on which parameters you have set to `true` above.
 
 ```jsonc
-{
+{ 
   "data": {
     // These are plan description fields
     "planId": 1114,
