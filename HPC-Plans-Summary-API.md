@@ -25,7 +25,7 @@ The HPC Plans Summary API is an analytical tool designed to leverage HPC data an
   * Total population
   * People affected
   * People in need
-  * People targeted by plan
+  * People targeted by plan 
 
 In addition to their measurements such as reached population, cumulative reached populations...etc. or corresponding terms in French such as Atteint, cumulAttaint...etc.
 
