@@ -122,7 +122,7 @@ on which parameters you have set to `true` above.
                         "globalClusterType": "global"
                     },
                     {
-                "planClusters": [
+                        "planClusters": [
                             6765
                         ],
                         "globalClusterId": 4,
