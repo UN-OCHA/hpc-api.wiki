@@ -27,7 +27,7 @@ can help you set this tool up for you.
 API requests should be `GET` requests to the following URL.
 
 ```
-https://api.hpc.tools/v2/projectGapAnalysis
+https://api.hpc.tools/v2/planningBridgeTool
 ```
 
 With the following query parameters:
@@ -45,10 +45,10 @@ With the following query parameters:
 For example, requests could look like the following:
 
 * ```
-  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1175
+  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1172
   ```
 * ```
-  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1175&includeDisaggregatedData=True&disaggregationOnlyTotal=true&includeBudgetBreakdowns=True&includeConditionFields=True
+  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1172&includeDisaggregatedData=True&disaggregationOnlyTotal=true&includeBudgetBreakdowns=True&includeConditionFields=True
   ```
 
 ### Response
@@ -57,7 +57,399 @@ Responses will look something like this, the exact shape of the data will depend
 on which parameters you have set to `true` above.
 
 ```js
+{
+    "data": {
+        "organizations": [
+            {
+                "id": 3468,
+                "name": "SOS Children's Villages",
+                "abbreviation": "SOS",
+                "orgType": "NGOs",
+                "orgSubtype": "International NGOs",
+                "url": "https://www.internationalsos.com/"
+            },
+            {
+                "id": 13795,
+                "name": "Instituto Salvadoreño del Migrante",
+                "abbreviation": "INSAMI",
+                "orgType": "NGOs",
+                "orgSubtype": "National NGOs/CSOs",
+                "url": "https://insami.foundation/"
+            },
+            {
+                "id": 4293,
+                "name": "United Nations Population Fund",
+                "abbreviation": "UNFPA",
+                "orgType": "Multilateral Organizations",
+                "orgSubtype": "UN Agencies",
+                "url": "https://www.unfpa.org"
+            }
+        ],
+        "locations": [
+            {
+                "id": 67,
+                "pcode": "SV",
+                "name": "El Salvador",
+                "adminLevel": 0,
+                "latitude": 13.72764124904,
+                "longitude": -88.863153241768,
+                "parentLocationId": null
+            },
+            {
+                "id": 25921725,
+                "pcode": "SV1423",
+                "name": "Usulután",
+                "adminLevel": 2,
+                "latitude": 13.2736585,
+                "longitude": -88.42972482,
+                "parentLocationId": 25921461
+            }
+        ],
+        "projects": [
+            {
+                "projectId": 208625,
+                "projectName": "Fortaleciendo la Coordinación Humanitaria en El Salvador",
+                "projectCode": "HSLV24-CSS-208625-1",
+                "projectStatus": "accepted",
+                "projectBudgetUSD": 339396,
+                "projectOrganizations": [
+                    4396
+                ],
+                "planClusters": [
+                    {
+                        "clusterId": 7553,
+                        "clusterStatus": "accepted"
+                    }
+                ]
+            },
+            {
+                "projectId": 208926,
+                "projectName": "Mejorados los mecanismos para la protección integral de niñas, niños y adolescentes en contextos de movilidad humana en El Salvador.",
+                "projectCode": "HSLV24-PRO-208926-1",
+                "projectStatus": "accepted",
+                "projectBudgetUSD": 200000,
+                "projectOrganizations": [
+                    9414
+                ],
+                "planClusters": [
+                    {
+                        "clusterId": 7547,
+                        "clusterStatus": "accepted"
+                    }
+                ]
+            },
+            {
+                "projectId": 212587,
+                "projectName": "Anticipatory actions to save lives and agricultural livelihoods affected by El Niño 2023-2024 phenomenon in El Salvador",
+                "projectCode": "HSLV24-FSC-212587-1",
+                "projectStatus": "accepted",
+                "projectBudgetUSD": 10700000,
+                "projectOrganizations": [
+                    4399
+                ],
+                "planClusters": [
+                    {
+                        "clusterId": 7313,
+                        "clusterStatus": "accepted"
+                    }
+                ]
+            }
+        ],
+        "planClusters": [
+            {
+                "clusterId": 7549,
+                "clusterName": "Alojamiento de Emergencias",
+                "clusterCustomRef": "CLSHL"
+            },
+            {
+                "clusterId": 7552,
+                "clusterName": "Coordinación y Gestión de Albergues Temporales (CCCM)",
+                "clusterCustomRef": "CLCCM"
+            }
+        ],
+        "planGlobalClusters": [
+            {
+                "planClusters": [
+                    7547
+                ],
+                "globalClusterId": 13,
+                "globalClusterCode": "PRO-GBV",
+                "globalClusterName": "Protection - Gender-Based Violence",
+                "globalClusterType": "aor"
+            },
+            {
+                "planClusters": [
+                    7547
+                ],
+                "globalClusterId": 12,
+                "globalClusterCode": "PRO-CPN",
+                "globalClusterName": "Protection - Child Protection",
+                "globalClusterType": "aor"
+            },
 
+        ],
+        "planEntities": [
+            {
+                "entityId": 25902,
+                "type": "CO",
+                "entityRef": "CLHEA/CO1",
+                "entityDescription": "Contribuir a  la capacidad de atención básica y asistencia humanitaria en salud de las personas afectadas y en riesgo con necesidades ocasionadas por emergencias humanitarias, particularmente por el fenómeno del niño y movilidad humana.",
+                "planCluster": 7550,
+                "supports": [
+                    25846,
+                    25847
+                ]
+            },
+            {
+                "entityId": 25907,
+                "type": "CO",
+                "entityRef": "CLPRO/COVBG1",
+                "entityDescription": "Mejorar el acceso a servicios de calidad, seguros, oportunos, confidenciales y coordinados, a las mujeres y las niñas (incluidas las que tienen discapacidades, adultas mayores, indígenas, población LGBTIQ+ y en movilidad humana)  víctimas y/o en riesgo de VBG, desde un enfoque centrado en las personas sobrevivientes",
+                "planCluster": 7547,
+                "supports": [
+                    25846
+                ]
+            }
+
+        ],
+        "caseloads": [
+            {
+                "caseloadId": 45898,
+                "caseloadCustomRef": "CLSHL/BF1-SHL",
+                "caseloadType": "caseLoad",
+                "caseloadDescription": "Albergue y artículos no alimentarios",
+                "clusterId": 7549,
+                "clusterTarget": 6200,
+                "projectTargets": [
+                    {
+                        "projectId": 209093,
+                        "projectTarget": 500
+                    },
+                    {
+                        "projectId": 209104,
+                        "projectTarget": 700
+                    },
+                    {
+                        "projectId": 208803,
+                        "projectTarget": 2000
+                    },
+                    {
+                        "projectId": 208921,
+                        "projectTarget": 3000
+                    }
+                ],
+                "projectTargetsByStatus": {
+                    "accepted": {
+                        "targetSum": 6200,
+                        "projectCount": 4
+                    }
+                }
+            },
+            {
+                "caseloadId": 45893,
+                "caseloadCustomRef": "CLPRO/BF4-PRO-GBV",
+                "caseloadType": "caseLoad",
+                "caseloadDescription": "Violencia de género (VDG)",
+                "clusterId": 7547,
+                "clusterTarget": 115000,
+                "projectTargets": [
+                    {
+                        "projectId": 209029,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209032,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209039,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209548,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208813,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209086,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208819,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208847,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208647,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208802,
+                        "projectTarget": 15000
+                    },
+                    {
+                        "projectId": 209041,
+                        "projectTarget": 5228
+                    },
+                    {
+                        "projectId": 209430,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209186,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208766,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209480,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208810,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208846,
+                        "projectTarget": 1040
+                    },
+                    {
+                        "projectId": 209369,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208968,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208970,
+                        "projectTarget": 3400
+                    },
+                    {
+                        "projectId": 208922,
+                        "projectTarget": 500
+                    },
+                    {
+                        "projectId": 208798,
+                        "projectTarget": 10000
+                    },
+                    {
+                        "projectId": 208631,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208984,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208981,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208983,
+                        "projectTarget": 13575
+                    },
+                    {
+                        "projectId": 208985,
+                        "projectTarget": 5000
+                    },
+                    {
+                        "projectId": 208987,
+                        "projectTarget": 9141
+                    },
+                    {
+                        "projectId": 208903,
+                        "projectTarget": 8000
+                    },
+                    {
+                        "projectId": 208926,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208833,
+                        "projectTarget": 41116
+                    },
+                    {
+                        "projectId": 208924,
+                        "projectTarget": 3000
+                    }
+                ],
+                "projectTargetsByStatus": {
+                    "accepted": {
+                        "targetSum": 115000,
+                        "projectCount": 32
+                    }
+                }
+            }
+        ],
+        "indicators": [
+            {
+                "indicatorId": 47521,
+                "clusterId": 7552,
+                "planEntityId": 26034,
+                "indicatorCustomRef": "CLCCM/CO1/IN1",
+                "indicatorDescription": "Número de procesos de coordinación realizados para facilitar la entrega de artículos no alimentarios en albergues temporales, centros de recepción, centros de tránsito y comunidades afectadas acorde a las necesidades de las personas afectadas.",
+                "unit": "Activities",
+                "calculationMethod": null,
+                "clusterTarget": 40,
+                "projectTargets": [
+                    {
+                        "projectId": 209045,
+                        "projectTarget": 30
+                    }
+                ],
+                "projectTargetsByStatus": {
+                    "accepted": {
+                        "targetSum": 30,
+                        "projectCount": 1
+                    }
+                }
+            },
+            {
+                "indicatorId": 47522,
+                "clusterId": 7552,
+                "planEntityId": 26034,
+                "indicatorCustomRef": "CLCCM/CO1/IN2",
+                "indicatorDescription": "úmero de personas que perciben una mejora en la atención de sus necesidades básicas. (50% con base a la población atendida)",
+                "unit": "People",
+                "calculationMethod": null,
+                "clusterTarget": 7085,
+                "projectTargets": [
+                    {
+                        "projectId": 209419,
+                        "projectTarget": 4000
+                    },
+                    {
+                        "projectId": 209227,
+                        "projectTarget": 1600
+                    },
+                    {
+                        "projectId": 209045,
+                        "projectTarget": 4606
+                    }
+                ],
+                "projectTargetsByStatus": {
+                    "accepted": {
+                        "targetSum": 10206,
+                        "projectCount": 3
+                    }
+                }
+            }
+        ],
+        "meta": {
+            "language": "en"
+        }
+    },
+    "status": "ok"
+}
   ```
 
 ## Using the Excel Workbook
