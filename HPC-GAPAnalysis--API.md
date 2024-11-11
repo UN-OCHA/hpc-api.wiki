@@ -8,7 +8,7 @@ This tool can also be useful for countries that practice activity-based planning
 
 We encourage you to discuss this with your cluster coordinators ASAP, and hopefully use it soon.
 
-## Getting Started using the Planning Bridge Tool API
+## Getting Started using the HPC GAPAnalysis API
 
 The bridge tool can be used in a number of different ways:
 
