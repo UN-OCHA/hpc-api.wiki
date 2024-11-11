@@ -10,15 +10,15 @@ The HPC Planning Bridge Tool API is an analytical tool designed to leverage HPC 
 
 * **organizations**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
 
-* **locations**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
+* **locations**: Includes all updates CODs at all Admin levels of the plan.
 
-* **projects**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
+* **projects**: All projects that have been submitted against the plan, including project ID, code and name, status, clusters, organizations, and all condition field values. Condition fields are custom questions answered for each projects such as Gender mainstreaming, CASH ..etc.
 
 * **planClusters**: Includes all field clusters activated which have caseloads and financial requirements.
 
 * **planGlobalClusters**: Global clusters associated with plan clusters which have caseloads and financial requirements.
 
-* **planEntities**: Includes both plan and cluster level objectives and activities such as Strategic Objectives, Cluster Objectives and Cluster Activities.  
+* **planEntities**: Includes both plan and cluster level objectives and activities such as Strategic Objectives, Cluster Objectives and Cluster Activities. This field also includes information about the alignment upper level entities 
 
 * **caseloads** are metrics relating to populations, such as:
   * Total population
@@ -26,13 +26,13 @@ The HPC Planning Bridge Tool API is an analytical tool designed to leverage HPC 
   * People in need
   * People targeted by plan 
 
-In addition to their measurements such as reached population, cumulative reached populations...etc. or corresponding terms in French such as Atteint, cumulAttaint...etc.
+This field contains such information as description and cluster target as well as the target for each project submitted against this cluster
 
-* **indicators** are more general, and can be used to track progress. Data captured for indicators are the indicators descriptions, metrics such as Indicator target, and their measurements such as Indicator measure.
+* **indicators** are more general, and can be used to track progress. Data captured for indicators are the indicators descriptions, metrics such as Indicator target and the project targets. Disaggregated data for the indicators can also be obtained when the proper options are set true as describe below.
 
-* **fundingData**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
+* **fundingData**: broken down by plan cluster, global cluster, and by donor, receiving organization and receiving project.
 
-* **conditionFields**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
+* **conditionFields**: contains information such as name and question type about the custom questions to be responded by project owner during project submissions.
 
 ## Getting Started using the HPC Planning Bridge Tool API
 
@@ -477,140 +477,3 @@ on which parameters you have set to `true` above.
     "status": "ok"
 }
   ```
-
-## Using the Excel Workbook
-
-We have created an Excel workbook that can be easily configured to automatically
-download and present planning data for your plan in a useful manner.
-
-PowerQuery is used throughout the workbook to download, and re-organize the data
-provided by the API into useful tables / sheets.
-
-### Download the Excel Workbook and Power BI relationship queries
-
-You can download the Excel file here: [v2.1_RPM_PM_Bridge_Tool_Template.xlsx](files/bridge-tool/v2.1_RPM_PM_Bridge_Tool_Template.xlsx)
-
-You can download the Power BI file here: [v2.1_RPM_PM_Bridge_Tool_Template.pbix](files/bridge-tool/v2.1_RPM_PM_Bridge_Tool_Template.pbix)
-
-### What's inside the Excel Workbook (same queries exists in the PBI and proposed relationships between the queries) 
-
-The workbook presents the following sheets:
-
-**Caseload Data:**
-
-* **1.1 - CaseloadData:**
-
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall caseload targets, and projects target (total and by projects status), count of projects (total and by status) from PM against these caseloads.
-
-* **1.2 - DisaggregatedCaseloadData:**
-
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall caseload targets, and projects target (total and by projects status),  count of projects (total and by status) disaggregated by category and locations from PM against these caseloads.
-
-* **1.3 - CaseloadProjectBreakdown:**
-
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & caseload targets, and projects target (including project id, project status, budget, organizations) from PM against these caseloads.
-
-* **1.4 - DisaggCaseloadProjects:**
-
-  All caseloads targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, &  caseload targets by project (including project id, project status, budget, organizations) disaggregated by category and locations from PM against these caseloads.
-  
-**Indicator Data:**
-
-* **2.1 - IndicatorData:**
-
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall indicator target for all projects (total and by projects status), count of projects (total and by status) from PM against these indicators.
-
-* **2.2 - DisaggregatedIndicatorData:**
-
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & overall indicators targets for all projects (total and by projects status), count of projects (total and by status) disaggregated by category and locations from PM against these indicators.
-
-* **2.3 - IndicatorProjectBreakdown:**
-
-  All indicators targets  for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & indicators targets and projects target (including project id, project status, budget, organizations) from PM against these indicators.
-
-* **2.4 - DisaggIndicatorProjects:**
-
-  All indicators targets for all entities including plan, clusters, strategic objectives, specific objectives, cluster objectives and cluster activities from RPM, & disaggregated indicators targets by project (including project id, project status, budget, organizations) by category and locations from PM against these indicators.
-
-**Project Data:**
-
-* **3.1 - Projects:**
-
-  All projects that have been submitted against the plan, including project ID, code and name, clusters (and per-cluster budgets), organizations (and per-organization budgets), and all condition field values. condition fields are custom questions answered for each projects such as Gender mainstreaming, CASH ..etc.
-
-### Configuring and Using the Excel Workbook
-
-This workbook needs to be configured, and will get all of the latest data from
-RPM and Project Module. It contains data that has not yet been published, and as
-such you need to authenticate using HID.
-
-#### Configuration:
-
-1. Go to Sheet "**0.1 - Configuration**" and enter the ID of the plan 
-
-2. **(Optional)** If you would like to include a "Severity" alongside location information to help with data analysis, you may add this information to the sheet "**0.2 - LocationSeverity**".
-	
-   *You can add / modify this data at any point in the future, and it will be used the next time you Refresh data (see below)*
-
-3. **(Optional)** If you would like to include a "Priority" alongside indicator information to help with data analysis, you may add this information to the sheet "**0.3 - IndicatorPriority**".
-	
-   *You can add / modify this data at any point in the future, and it will be used the next time you Refresh data (see below)*
-
-4. **Save your changes!**
-
-#### First Load / Refresh:
-
-The first time you load data, you will be asked how you want to authenticate
-with the API. Given that this API includes unpublished data, you will need to
-log-in as yourself using HID.
-
-1. Generate a HID Token using the instructions here: <https://github.com/UN-OCHA/hpc-api/wiki/Authentication#generating-long-term-hid-tokens>
-
-2. Trigger a refresh by going to "Data" **(1)** and clicking "Refresh All" **(2)**:
-
-   ![](images/gap-analysis/refresh.svg)
-
-3. The data refresh will be started. You will be presented with a popup asking
-   you how you would like to authenticate.
-   Choose "Basic" **(1)**, enter the username "`hid`" **(2)**,
-   and enter the token you generated in step 1 into the password field **(3)**:
-
-   ![](images/gap-analysis/authenticate.svg)
-
-4. At the bottom-left of your screen, you will see that the data is currently
-   refreshing:
-
-   ![](images/gap-analysis/data-refreshing.png)
-
-5. After a short period of time, this should complete, and your data should be
-   available across your sheets.
-
-#### Refreshing Data:
-
-You can refresh your data as often as you like by following step 2 above. If you
-change the configuration
-(i.e. the PlanID, LocationSeverity Table, or IndicatorPriority Table),
-then you will need to refresh for that configuration to take effect.
-
-#### Troubleshooting Privacy / Firewall Warnings:
-
-You may be presented with a warning about "AllData referencing other queries or steps ...". If this is the case, then you must reconfigure some of your privacy settings to allow you to use the queries that generate the data in this workbook. This is because we combine data from this workbook (your configuration) with data from our API, be careful when doing this if you have modified any of the PowerQuery queries.
-
-![](images/gap-analysis/privacy-error.png)
-
-1. Go to "Data" **(1)** -> "Get Data" **(2)** -> "Query Options" **(3)**.
-
-   ![](images/gap-analysis/query-options-1.svg)
-
-2. Go to "Global" -> "Privacy" **(1)**,
-   and select "Combine data according to each file's Privacy Level settings" **(2)**.
-
-   ![](images/gap-analysis/query-options-2.svg)
-
-3. Go to "Current Workbook" -> "Privacy" **(1)**,
-   and select "Ignore the Privacy Levels and potentially improve performance" **(2)**.
-   Then click "Ok" **(3)**.
-
-   ![](images/gap-analysis/query-options-3.svg)
-
-4. Attempt to Refresh the data again, and it should now work.
