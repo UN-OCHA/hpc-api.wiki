@@ -4,9 +4,35 @@ Cluster coordinators classically decide on their activities and targets based on
 
 The bridge tool now allows them to see all this, in an easy dashboard view.  The main advantage is that it allows the cluster coordinator (supported by OCHA) to intervene in and ‘massage’ the project-development process to adjust those surpluses and deficiencies, before the projects become final – getting project owners to move some planned outputs from a surplus district (or target population) to a deficient one; getting them to cut, when the projects’ collective proposed outputs exceed the cluster target for that activity; or getting them to expand, if the projects’ targets collectively fall short.
 
-This tool can also be useful for countries that practice activity-based planning, and only record projects on the PM post facto: as projects are funded and recorded, the bridge tool will show the cluster coordinator what are the totals per activity (and geo unit etc.) of the projects that are actually funded and implemented.  With this info, cluster coordinators can guide other partners who are drafting projects and seeking funding, so that they fill gaps.
+This tool can also be useful for countries that practice activity-based planning, and only record projects on the PM post facto: as projects are funded and recorded, the bridge tool will show the cluster coordinator what are the totals per activity (and geo unit etc.) of the projects that are actually funded and implemented.  With this info, cluster coordinators can guide other partners who are drafting projects and seeking funding, so that they fill gaps. We encourage you to discuss this with your cluster coordinators ASAP, and hopefully use it soon.
 
-We encourage you to discuss this with your cluster coordinators ASAP, and hopefully use it soon.
+The HPC Planning Bridge Tool API is an analytical tool designed to leverage HPC data and can be customized to suit various contexts. It includes for each plan the following datasets:
+
+* **organizations**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
+
+* **locations**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
+
+* **projects**: Includes the organizations involved with the plan. Organizations can be the partners submitting projects, partners receiving funds and donors sending funds.
+
+* **planClusters**: Includes all field clusters activated which have caseloads and financial requirements.
+
+* **planGlobalClusters**: Global clusters associated with plan clusters which have caseloads and financial requirements.
+
+* **planEntities**: Includes both plan and cluster level objectives and activities such as Strategic Objectives, Cluster Objectives and Cluster Activities.  
+
+* **caseloads** are metrics relating to populations, such as:
+  * Total population
+  * People affected
+  * People in need
+  * People targeted by plan 
+
+In addition to their measurements such as reached population, cumulative reached populations...etc. or corresponding terms in French such as Atteint, cumulAttaint...etc.
+
+* **indicators** are more general, and can be used to track progress. Data captured for indicators are the indicators descriptions, metrics such as Indicator target, and their measurements such as Indicator measure.
+
+* **fundingData**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
+
+* **conditionFields**: broken down by plan cluster, global cluster (with many-to-many relationship with the plan cluster), and by receiving organization and by donor.
 
 ## Getting Started using the HPC Planning Bridge Tool API
 
