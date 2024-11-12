@@ -60,11 +60,11 @@ With the following query parameters:
 | ------------------ | ------------------------ | ----------------------------- |
 | `planId`           | **Required**             | The numeric ID of the plan you wish to get data for. |
 | `includeDisaggregatedData` | **Optional** (default: `false`) | Set to `true` if disaggregated data should be included |
-| `disaggregationOnlyTotal`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
+| `disaggregationOnlyTotal`  | **Optional** (default: `false`) | Set to `true` if the totals by location should be included. This option is to set the mode of disaggregation and only meaningful when includeDisaggregatedData is set true|
 | `includeBudgetBreakdowns`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
 | `includeConditionFields`   | **Optional** (default: `false`) | Set to `true` if condition fields answers should be included |
-| `includeFundingData`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
-| `includeProjectsComments`  | **Optional** (default: `false`) | Set to `true` if per-project budget breakdowns should be included |
+| `includeFundingData`  | **Optional** (default: `false`) | Set to `true` if funding data should be included |
+| `includeProjectsComments`  | **Optional** (default: `false`) | Set to `true` if project comments should be included |
 
 For example, requests could look like the following:
 
