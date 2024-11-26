@@ -17,7 +17,7 @@ The HPC Plans Summary API is an analytical tool designed to leverage HPC data an
 
 * **planGlobalClusters**: Global clusters associated with plan clusters which have caseloads and financial requirements.
 
-* **planEntities**: Includes both plan and cluster level objectives and activities such as Strategic Objectives, Cluster Objectives and Cluster Activities.  
+* **planEntities**: Includes both strategic and clusters framework entities including objectives and activities such as Strategic Objectives, Cluster Objectives and Cluster Activities.  
 
 * **monitoringPeriods**:  Monitoring periods defined for the plan. This field only includes information about the monitoring period but not the monitoring data themselves
 
