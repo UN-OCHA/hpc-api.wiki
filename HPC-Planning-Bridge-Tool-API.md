@@ -1,8 +1,8 @@
-The HPC Planning Bridge Tool API is an analytical tool designed to leverage HPC data and can be customized to suit various contexts. This new HPC "bridge tool" is designed to support OCHA and cluster coordinators by bridging the RPM and Projects Module. It enables cluster coordinators to guide project development and prioritize activities by geographical area and target population.
+The HPC Planning Bridge Tool API is an analytical tool designed to leverage HPC data and can be customized to suit various contexts. This new HPC "bridge tool" API is designed to support OCHA and cluster coordinators by bridging the cluster planning - hosted in [RPM](https://kmp.hpc.tools/2023/04/13/response-planning-and-monitoring-module-rpm-a-users-guide/) and in the Projects Module [PM](https://kmp.hpc.tools/2023/04/13/projects-module-pm-a-users-guide/). It enables cluster coordinators to guide project development and prioritize activities by geographical area and target population.
 
-Traditionally, coordinators plan activities based on HNO data, setting targets by area and population, and uploading them to RPM. However, they couldn’t track if project drafts met these targets accurately. For example, in food security, the coordinator might set a 1 million target, but couldn’t monitor if partner projects collectively reached or overshot this.
+Traditionally, coordinators plan activities based on Needs data, setting targets by area and population, and uploading them to RPM. However, they couldn’t track if project drafts met these targets accurately. For example, in food security, the coordinator might set a 1 million target, but couldn’t monitor if partner projects collectively reached or overshot this.
 
-The planning bridge tool now provides a dashboard view, allowing coordinators to adjust projects proactively, balancing surpluses and deficits before finalization. It’s also helpful for countries using activity-based planning, showing funded and implemented project totals by area and activity. 
+The planning bridge tool now provides a dashboard view, allowing coordinators to adjust projects proactively, balancing surpluses and deficits before finalization. It’s also helpful for countries using activity-based planning, showing funded and implemented project totals by area and activity.
 
 The endpoint includes for each plan the following datasets:
 
@@ -10,7 +10,7 @@ The endpoint includes for each plan the following datasets:
 
 * **locations**: Includes all updates CODs at all Admin levels of the plan.
 
-* **projects**: All projects that have been submitted against the plan, including project ID, code and name, status, clusters, organizations, and all condition field values. Condition fields are custom questions answered for each projects such as Gender mainstreaming, CASH ..etc.
+* **projects**: All projects that have been submitted against the plan, including project (ID, code, name, status, clusters, organizations, and all context specific Condition fields values. Condition fields are custom questions answered for each projects such as Gender mainstreaming, CASH, Risk analysis, NEXUS and others.
 
 * **planClusters**: Includes all field clusters activated which have caseloads and financial requirements.
 
@@ -24,9 +24,9 @@ The endpoint includes for each plan the following datasets:
   * People in need
   * People targeted by plan 
 
-This field contains such information as description and cluster target as well as the target for each project submitted against this cluster
+This caseloads attachment include information for both cluster target as well as the target for each project submitted against this cluster by all their partners. Disaggregated caseload data by locations and disaggregation categories such as sex, population type...etc. for the caseloads can also be obtained when the proper options are set true as describe below examples output.
 
-* **indicators** are more general, and can be used to track progress. Data captured for indicators are the indicators descriptions, metrics such as Indicator target and the project targets. Disaggregated data for the indicators can also be obtained when the proper options are set true as describe below.
+* **indicators** are the second type of cluster attachments, and are used to track progress. Data captured for indicators are the indicators descriptions, metrics such as cluster target for each Indicator as well as the target for each project submitted against this cluster by all their partners. Disaggregated caseload data by locations and disaggregation categories such as sex, population type...etc. for the indicators can also be obtained when the proper options are set true as describe below examples output.
 
 * **fundingData**: broken down by plan cluster, global cluster, and by donor, receiving organization and receiving project.
 
@@ -38,9 +38,8 @@ The bridge tool can be used in a number of different ways:
 
 * [Using the API Directly](#using-the-api-directly)
 * [Using the Excel Workbook](#using-the-excel-workbook)
-* Using our Dashboard Tool. [Watch a video illustrating using the Bridge Tool in Nigeria context](https://drive.google.com/file/d/1tS3hsSLVEoNTtmT0tWEXmuYhDeaTf1u8/view)
 
-Usage of the API and Excel Workbook are detailed in this document, but if you
+Usage of the API, Excel Workbook and Power BI are detailed in this document, but if you
 would like to use the dashboard, please contact <api-support@hpc.tools> and we
 can help you set this tool up for you.
 
@@ -69,10 +68,10 @@ With the following query parameters:
 For example, requests could look like the following:
 
 * ```
-  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1172
+  GET https://api.hpc.tools/v2/planningBridgeTool?planId=1172
   ```
 * ```
-  GET https://api.hpc.tools//v2/planningBridgeTool?planId=1172&includeDisaggregatedData=True&disaggregationOnlyTotal=true&includeBudgetBreakdowns=True&includeConditionFields=True
+  GET https://api.hpc.tools/v2/planningBridgeTool?planId=1172&includeDisaggregatedData=True&disaggregationOnlyTotal=true&includeBudgetBreakdowns=True&includeConditionFields=True
   ```
 
 ### Response
