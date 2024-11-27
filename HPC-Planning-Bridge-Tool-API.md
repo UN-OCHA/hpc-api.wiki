@@ -28,6 +28,8 @@ This caseloads attachment include information for both cluster target as well as
 
 * **indicators** are the second type of cluster attachments, and are used to track progress. Data captured for indicators are the indicators descriptions, metrics such as cluster target for each Indicator as well as the target for each project submitted against this cluster by all their partners. Disaggregated caseload data by locations and disaggregation categories such as sex, population type...etc. for the indicators can also be obtained when the proper options are set true as describe below examples output.
 
+* **comments**: Retrieve a list of all comments and points raised by partners intended for communication with the cluster coordinator. in addition to the feedback provided by the cluster coordinator to partners. in addition to Illustrative details related to projects submitted for review or discussion.
+
 * **fundingData**: broken down by plan cluster, global cluster, and by donor, receiving organization and receiving project.
 
 * **conditionFields**: contains information such as name and question type about the custom questions to be responded by project owner during project submissions.
@@ -159,6 +161,13 @@ on which parameters you have set to `true` above.
                     {
                         "clusterId": 7547,
                         "clusterStatus": "accepted"
+                    }
+                ],
+                "comments": [
+                    {
+                        "by": "Thiago Sothe, clusterLead \"Protección\"",
+                        "date/time": "2024-01-22T23:57:59.026Z",
+                        "comment": "Puntos positivos:\n-\tEl proyecto se enmarca en los objetivos orientados a responder a nivel comunitario.  \n-\tPropuesta sencilla y concreta dirigida al fortalecimiento y cohesión comunitaria.\n\nPuntos a revisar:\n-\tEl narrativo del proyecto indica que van a considerar los enfoques de edad y género, sin embargo, no se enuncian cuáles serán los procedimientos o actividades para lograrlo.\n-\tNo se pudo identificar los mecanismos de intercambio de información y no se identifican el mecanismo para responder a necesidades específicas de personas con perfiles de vulnerabilidad aumentados.\n-\tEl proyecto incluye el enfoque de edad y género, mecanismo de PSEA y mecanismo de AAP a través de un sistema propio. Sin embargo, menciona que está centrado en la protección, pero con algunos vacíos y elementos por mejorar. No incluye a personas con discapacidad.\n-\tAjustar el tiempo de implementación para finalizar el 31 diciembre 2024 (fecha límite para implementación de proyectos del HRP 2024). Se considera un valor un poco bajo, desde el análisis de intervención por persona para el rango de tiempo definido.\n-\tEn la población meta total del proyecto se estima alcanzar a 25,000 personas, todavía en los indicadores solo están indicados 15,000 personas. "
                     }
                 ],
                 "budgetBreakdown": [
