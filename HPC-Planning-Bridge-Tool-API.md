@@ -37,7 +37,8 @@ This caseloads attachment include information for both cluster target as well as
 The bridge tool can be used in a number of different ways:
 
 * [Using the API Directly](#using-the-api-directly)
-* [Using the Excel Workbook](#using-the-excel-workbook)
+* [Using the Excel Workbook](https://unitednations.sharepoint.com/:x:/r/sites/OCHAAPMBMonitoringandTools/Shared%20Documents/HPC%20Tools%20and%20Field%20support/Data/Bridge%20Tools/01Planning%20BT%20-%20Templates/COUNTRY%20Planning%20Bridge%20Tool%20(V4.0).xlsx?d=w5af7c8b658094c95989bc9d00c3e7c19&csf=1&web=1&e=BBqLaL)
+* [Using the Power BI Dashboard](https://unitednations.sharepoint.com/:u:/r/sites/OCHAAPMBMonitoringandTools/Shared%20Documents/HPC%20Tools%20and%20Field%20support/Data/Bridge%20Tools/01Planning%20BT%20-%20Templates/COUNTRY%20Planning%20Bridge%20Tool%20(V4.0)%20WITH%20Severities.pbix?csf=1&web=1&e=mHfdX2)
 
 Usage of the API, Excel Workbook and Power BI are detailed in this document, but if you
 would like to use the dashboard, please contact <api-support@hpc.tools> and we
@@ -84,48 +85,40 @@ on which parameters you have set to `true` above.
     "data": {
         "organizations": [
             {
-                "id": 3468,
-                "name": "SOS Children's Villages",
-                "abbreviation": "SOS",
-                "orgType": "NGOs",
-                "orgSubtype": "International NGOs",
-                "url": "https://www.internationalsos.com/"
-            },
-            {
-                "id": 13795,
-                "name": "Instituto Salvadoreño del Migrante",
-                "abbreviation": "INSAMI",
-                "orgType": "NGOs",
-                "orgSubtype": "National NGOs/CSOs",
-                "url": "https://insami.foundation/"
-            },
-            {
-                "id": 4293,
-                "name": "United Nations Population Fund",
-                "abbreviation": "UNFPA",
+                "id": 4399,
+                "name": "Food and Agriculture Organization of the United Nations",
+                "abbreviation": "FAO",
                 "orgType": "Multilateral Organizations",
                 "orgSubtype": "UN Agencies",
-                "url": "https://www.unfpa.org"
+                "url": "https://www.fao.org/"
+            },
+            {
+                "id": 3029,
+                "name": "American Refugee Committee",
+                "abbreviation": "ARC (Alight)",
+                "orgType": "NGOs",
+                "orgSubtype": "International NGOs",
+                "url": "https://wearealight.org/"
             }
         ],
         "locations": [
             {
                 "id": 67,
-                "pcode": "SV",
                 "name": "El Salvador",
                 "adminLevel": 0,
+                "pcode": "SV",
                 "latitude": 13.72764124904,
                 "longitude": -88.863153241768,
                 "parentLocationId": null
             },
             {
-                "id": 25921725,
-                "pcode": "SV1423",
-                "name": "Usulután",
-                "adminLevel": 2,
-                "latitude": 13.2736585,
-                "longitude": -88.42972482,
-                "parentLocationId": 25921461
+                "id": 25921448,
+                "name": "Ahuachapán",
+                "adminLevel": 1,
+                "pcode": "SV01",
+                "latitude": 13.85753791,
+                "longitude": -89.90191115,
+                "parentLocationId": 67
             }
         ],
         "projects": [
@@ -143,51 +136,51 @@ on which parameters you have set to `true` above.
                         "clusterId": 7553,
                         "clusterStatus": "accepted"
                     }
+                ],
+                "budgetBreakdown": [
+                    {
+                        "organizationId": 4396,
+                        "clusterId": 7553,
+                        "globalClusterId": 26480,
+                        "budgetUSD": 339396
+                    }
                 ]
             },
             {
-                "projectId": 208926,
-                "projectName": "Mejorados los mecanismos para la protección integral de niñas, niños y adolescentes en contextos de movilidad humana en El Salvador.",
-                "projectCode": "HSLV24-PRO-208926-1",
+                "projectId": 208631,
+                "projectName": "Protegiendo a las niñas, los niños y los adolescentes en El Salvador, a través de la promoción de sus derechos",
+                "projectCode": "HSLV24-PRO-208631-1",
                 "projectStatus": "accepted",
-                "projectBudgetUSD": 200000,
+                "projectBudgetUSD": 500000,
                 "projectOrganizations": [
-                    9414
+                    3001
                 ],
                 "planClusters": [
                     {
                         "clusterId": 7547,
                         "clusterStatus": "accepted"
                     }
-                ]
-            },
-            {
-                "projectId": 212587,
-                "projectName": "Anticipatory actions to save lives and agricultural livelihoods affected by El Niño 2023-2024 phenomenon in El Salvador",
-                "projectCode": "HSLV24-FSC-212587-1",
-                "projectStatus": "accepted",
-                "projectBudgetUSD": 10700000,
-                "projectOrganizations": [
-                    4399
                 ],
-                "planClusters": [
+                "budgetBreakdown": [
                     {
-                        "clusterId": 7313,
-                        "clusterStatus": "accepted"
+                        "organizationId": 3001,
+                        "clusterId": 7547,
+                        "globalClusterId": 12,
+                        "budgetUSD": 500000
                     }
                 ]
             }
         ],
         "planClusters": [
             {
-                "clusterId": 7549,
-                "clusterName": "Alojamiento de Emergencias",
-                "clusterCustomRef": "CLSHL"
+                "clusterId": 7546,
+                "clusterName": "Agua, Saneamiento e Higiene",
+                "clusterCustomRef": "CLWSH"
             },
             {
-                "clusterId": 7552,
-                "clusterName": "Coordinación y Gestión de Albergues Temporales (CCCM)",
-                "clusterCustomRef": "CLCCM"
+                "clusterId": 7547,
+                "clusterName": "Protección",
+                "clusterCustomRef": "CLPRO"
             }
         ],
         "planGlobalClusters": [
@@ -208,34 +201,175 @@ on which parameters you have set to `true` above.
                 "globalClusterCode": "PRO-CPN",
                 "globalClusterName": "Protection - Child Protection",
                 "globalClusterType": "aor"
-            },
-
-        ],
+            }
+       ],
         "planEntities": [
             {
-                "entityId": 25902,
+                "entityId": 25908,
                 "type": "CO",
-                "entityRef": "CLHEA/CO1",
-                "entityDescription": "Contribuir a  la capacidad de atención básica y asistencia humanitaria en salud de las personas afectadas y en riesgo con necesidades ocasionadas por emergencias humanitarias, particularmente por el fenómeno del niño y movilidad humana.",
-                "planCluster": 7550,
+                "entityRef": "CLPRO/COVBG2",
+                "entityDescription": "Implementar estrategias de prevención y mitigación de la VBG que promuevan la transformación positiva de las normas sociales de género, contribuyendo a que las mujeres en situación de riesgo y/o sobrevivientes tengan acceso a información y servicios de atención",
+                "planCluster": 7547,
                 "supports": [
-                    25846,
                     25847
                 ]
             },
             {
-                "entityId": 25907,
+                "entityId": 25890,
                 "type": "CO",
-                "entityRef": "CLPRO/COVBG1",
-                "entityDescription": "Mejorar el acceso a servicios de calidad, seguros, oportunos, confidenciales y coordinados, a las mujeres y las niñas (incluidas las que tienen discapacidades, adultas mayores, indígenas, población LGBTIQ+ y en movilidad humana)  víctimas y/o en riesgo de VBG, desde un enfoque centrado en las personas sobrevivientes",
-                "planCluster": 7547,
+                "entityRef": "CLWSH/CO1",
+                "entityDescription": "Contribuir a que las personas afectadas por emergencias, en particular personas que habitan en zonas de riesgo o se encuentran en situacion de movilidad, accedan a servicios seguros e insumos críticos de WASH mediante acciones multinivel acorde a estándares humanitarios y con enfoque de derechos, edad, género y diversidad.",
+                "planCluster": 7546,
                 "supports": [
                     25846
                 ]
             }
-
         ],
         "caseloads": [
+            {
+                "caseloadId": 45893,
+                "caseloadCustomRef": "CLPRO/BF4-PRO-GBV",
+                "caseloadType": "caseLoad",
+                "caseloadDescription": "Violencia de género (VDG)",
+                "clusterId": 7547,
+                "clusterTarget": 115000,
+                "projectTargets": [
+                    {
+                        "projectId": 209029,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209032,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209039,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209548,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209086,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208813,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208819,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208847,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208647,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208802,
+                        "projectTarget": 15000
+                    },
+                    {
+                        "projectId": 209041,
+                        "projectTarget": 5228
+                    },
+                    {
+                        "projectId": 209430,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209186,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208766,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 209480,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208810,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208846,
+                        "projectTarget": 1040
+                    },
+                    {
+                        "projectId": 209369,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208968,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208970,
+                        "projectTarget": 3400
+                    },
+                    {
+                        "projectId": 208922,
+                        "projectTarget": 500
+                    },
+                    {
+                        "projectId": 208798,
+                        "projectTarget": 10000
+                    },
+                    {
+                        "projectId": 208631,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208984,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208981,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208983,
+                        "projectTarget": 13575
+                    },
+                    {
+                        "projectId": 208985,
+                        "projectTarget": 5000
+                    },
+                    {
+                        "projectId": 208987,
+                        "projectTarget": 9141
+                    },
+                    {
+                        "projectId": 208903,
+                        "projectTarget": 8000
+                    },
+                    {
+                        "projectId": 208926,
+                        "projectTarget": 0
+                    },
+                    {
+                        "projectId": 208833,
+                        "projectTarget": 41116
+                    },
+                    {
+                        "projectId": 208924,
+                        "projectTarget": 3000
+                    }
+                ],
+                "projectTargetsByStatus": {
+                    "accepted": {
+                        "targetSum": 115000,
+                        "projectCount": 32
+                    }
+                }
+            },
             {
                 "caseloadId": 45898,
                 "caseloadCustomRef": "CLSHL/BF1-SHL",
@@ -267,36 +401,8 @@ on which parameters you have set to `true` above.
                         "projectCount": 4
                     }
                 }
-            },
-            {
-                "caseloadId": 45893,
-                "caseloadCustomRef": "CLPRO/BF4-PRO-GBV",
-                "caseloadType": "caseLoad",
-                "caseloadDescription": "Violencia de género (VDG)",
-                "clusterId": 7547,
-                "clusterTarget": 115000,
-                "projectTargets": [
-                    {
-                        "projectId": 209029,
-                        "projectTarget": 0
-                    },
-                    {
-                        "projectId": 209032,
-                        "projectTarget": 0
-                    },
-                    {
-                        "projectId": 209039,
-                        "projectTarget": 0
-                    }
-                ],
-                "projectTargetsByStatus": {
-                    "accepted": {
-                        "targetSum": 115000,
-                        "projectCount": 32
-                    }
-                }
             }
-        ],
+       ],
         "indicators": [
             {
                 "indicatorId": 47521,
@@ -351,6 +457,60 @@ on which parameters you have set to `true` above.
                 }
             }
         ],
+        "fundingData": {
+            "breakdown": {
+                "byCluster": [
+                    {
+                        "clusterId": 7313,
+                        "funding": 10459383
+                    },
+                    {
+                        "clusterId": 7546,
+                        "funding": 1282549
+                    }
+                ],
+                "byGlobalCluster": [
+                    {
+                        "globalClusterId": 10,
+                        "funding": 3943025
+                    },
+                    {
+                        "globalClusterId": 1,
+                        "funding": 130000
+                    }
+                ],
+                "byDonor": [
+                    {
+                        "organizationId": 14269,
+                        "funding": 9792139
+                    },
+                    {
+                        "organizationId": 2921,
+                        "funding": 1707618
+                    }
+               ],
+                "byOrganization": [
+                    {
+                        "organizationId": 2178,
+                        "funding": 1447751
+                    },
+                    {
+                        "organizationId": 2915,
+                        "funding": 929999
+                    }
+               ],
+                "byProject": [
+                    {
+                        "projectId": 208775,
+                        "funding": 168549
+                    },
+                    {
+                        "projectId": 208803,
+                        "funding": 473378
+                    }
+               ]
+            }
+        },
         "meta": {
             "language": "en"
         }
