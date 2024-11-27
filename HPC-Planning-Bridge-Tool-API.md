@@ -124,7 +124,7 @@ on which parameters you have set to `true` above.
             }
         ],
         "projects": [
-            {
+                        {
                 "projectId": 208625,
                 "projectName": "Fortaleciendo la Coordinación Humanitaria en El Salvador",
                 "projectCode": "HSLV24-CSS-208625-1",
@@ -139,6 +139,7 @@ on which parameters you have set to `true` above.
                         "clusterStatus": "accepted"
                     }
                 ],
+                "comments": [],
                 "budgetBreakdown": [
                     {
                         "organizationId": 4396,
